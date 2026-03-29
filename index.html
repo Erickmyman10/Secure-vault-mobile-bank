@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureVault Bank</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Mono&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#05091a;--surface:#0b1225;--card:#0f1836;--card2:#131e42;
+  --blue:#0063B0;--blue2:#0085e0;--blue3:#4da6ff;
+  --green:#00c87a;--red:#ff4545;--amber:#ffb020;--purple:#b880ff;
+  --text:#f0f4ff;--t2:rgba(240,244,255,0.65);--t3:rgba(240,244,255,0.35);
+  --bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.14);
+  --font:'Manrope',sans-serif;--mono:'Space Mono',monospace;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6;overflow-x:hidden}
+button,input,select,textarea{font-family:var(--font)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--surface)}::-webkit-scrollbar-thumb{background:#1e3460;border-radius:2px}
+.screen{display:none}
+
+/* ===== LOGIN ===== */
+#s-login{min-height:100vh;display:flex;flex-direction:row}
+.login-left{flex:0 0 55%;background:#0a1628;display:flex;flex-direction:column;justify-content:space-between;padding:52px 64px;position:relative;overflow:hidden}
+.ll-bg1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,99,176,0.22) 0%,transparent 65%);top:-220px;right:-180px;pointer-events:none}
+.ll-bg2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,50,120,0.18) 0%,transparent 65%);bottom:-160px;left:-120px;pointer-events:none}
+.ll-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.brand{display:flex;align-items:center;gap:13px;position:relative;z-index:2}
+.brand-icon{width:44px;height:44px;background:var(--blue);border-radius:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,99,176,0.5)}
+.brand-icon svg{width:24px;height:24px;fill:white}
+.brand-name{font-size:20px;font-weight:800;letter-spacing:-0.5px;color:white}
+.brand-name span{opacity:0.5;font-weight:400}
+.ll-hero{position:relative;z-index:2}
+.ll-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue3);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.ll-eyebrow::before{content:'';width:28px;height:2px;background:var(--blue3)}
+.ll-hero h1{font-size:50px;font-weight:800;line-height:1.08;color:white;letter-spacing:-2px;margin-bottom:22px}
+.ll-hero h1 span{color:var(--blue3)}
+.ll-hero p{color:rgba(255,255,255,0.5);font-size:15px;line-height:1.8;max-width:400px}
+.ll-features{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+.ll-feat{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:7px 14px}
+.ll-feat svg{width:13px;height:13px;fill:none;stroke:var(--blue3);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ll-feat span{font-size:12px;font-weight:600;color:rgba(255,255,255,0.7)}
+.ll-cards{position:relative;z-index:2;height:200px}
+.lc-card{position:absolute;width:320px;height:190px;border-radius:20px;padding:22px 26px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 60px rgba(0,0,0,0.5);overflow:hidden}
+.lc-card::before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;top:-90px;right:-60px;background:rgba(255,255,255,0.07)}
+.lc-card-1{background:linear-gradient(135deg,#0d3680 0%,#0063B0 55%,#1a8fd1 100%);top:0;left:0;transform:rotate(-4deg)}
+.lc-card-2{background:linear-gradient(135deg,#0a1628 0%,#112244 55%,#1a3060 100%);top:16px;left:40px;transform:rotate(2deg);border:1px solid rgba(255,255,255,0.12)}
+.lc-top{display:flex;align-items:center;justify-content:space-between}
+.lc-chip{width:34px;height:26px;border-radius:5px;background:linear-gradient(135deg,#d4a017,#f0c040,#d4a017);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;padding:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.2)}
+.lc-chip-cell{background:rgba(0,0,0,0.15);border-radius:1px}
+.lc-network{display:flex}
+.lc-circle{width:26px;height:26px;border-radius:50%;opacity:.85}
+.lc-circle:first-child{background:#eb001b;margin-right:-10px}
+.lc-circle:last-child{background:#f79e1b}
+.lc-num{font-family:var(--mono);font-size:14px;letter-spacing:3px;color:rgba(255,255,255,0.9)}
+.lc-bottom{display:flex;align-items:flex-end;justify-content:space-between}
+.lc-label{font-size:8px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.4);margin-bottom:3px}
+.lc-val{font-size:13px;font-weight:600;color:white;font-family:var(--mono);letter-spacing:1px}
+/* Login right */
+.login-right{flex:1;background:#ffffff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 72px}
+.login-box{width:100%;max-width:380px}
+.lb-logo{display:flex;align-items:center;gap:10px;margin-bottom:40px}
+.lb-logo-icon{width:38px;height:38px;background:var(--blue);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.lb-logo-icon svg{width:20px;height:20px;fill:white}
+.lb-logo-name{font-size:18px;font-weight:800;color:#1a1a1a;letter-spacing:-0.5px}
+.lb-logo-name span{color:#0063B0}
+.login-box h2{font-size:26px;font-weight:800;margin-bottom:6px;letter-spacing:-0.5px;color:#1a1a1a}
+.login-box .sub{color:#6b7280;font-size:14px;margin-bottom:30px;line-height:1.6}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:7px}
+.field input{width:100%;background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:10px;padding:13px 15px;color:#111827;font-size:15px;outline:none;transition:all .2s}
+.field input:focus{border-color:#0063B0;background:#fff;box-shadow:0 0 0 3px rgba(0,99,176,0.1)}
+.field input::placeholder{color:#9ca3af}
+.field-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.field-row label{font-size:12px;font-weight:600;color:#374151;margin:0}
+.field-row a{font-size:12px;color:#0063B0;font-weight:600;cursor:pointer}
+.btn-primary{width:100%;background:#0063B0;color:white;border:none;border-radius:10px;padding:15px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;margin-bottom:16px}
+.btn-primary:hover{background:#0052a0;box-shadow:0 6px 20px rgba(0,99,176,0.35)}
+.login-divider{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:#e5e7eb}
+.login-divider span{font-size:12px;color:#9ca3af;font-weight:500}
+.btn-secondary{width:100%;background:#fff;color:#374151;border:1.5px solid #d1d5db;border-radius:10px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;margin-bottom:22px}
+.btn-secondary:hover{background:#f9fafb;border-color:#9ca3af}
+.login-footer{text-align:center}
+.login-footer p{font-size:12px;color:#9ca3af;line-height:1.8}
+.login-footer a{color:#0063B0;font-weight:600;cursor:pointer}
+.login-security{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px}
+.login-security svg{width:13px;height:13px;stroke:#6b7280;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.login-security span{font-size:11px;color:#9ca3af}
+.err{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:11px 14px;color:#dc2626;font-size:13px;margin-bottom:14px;display:none}
+
+/* ===== DASHBOARD LAYOUT ===== */
+#s-dashboard,#s-admin{min-height:100vh;display:flex;flex-direction:row}
+.sidebar{width:240px;background:var(--surface);border-right:1px solid var(--bd);display:flex;flex-direction:column;position:fixed;height:100vh;padding:26px 0;z-index:100;flex-shrink:0}
+.sb-brand{display:flex;align-items:center;gap:11px;padding:0 20px;margin-bottom:30px}
+.sb-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--blue),var(--blue2));border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-icon svg{width:17px;height:17px;fill:white}
+.sb-name{font-size:17px;font-weight:800;letter-spacing:-0.5px}
+.sb-name span{opacity:0.4;font-weight:400}
+.nav-group-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);padding:0 20px 7px;margin-top:6px}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 20px;cursor:pointer;color:var(--t2);font-size:13px;font-weight:500;transition:all .15s;border-left:3px solid transparent;margin-bottom:1px}
+.nav-item:hover{color:var(--text);background:rgba(255,255,255,0.04)}
+.nav-item.active{color:var(--blue3);background:rgba(0,99,176,0.12);border-left-color:var(--blue)}
+.nav-item svg{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-divider{height:1px;background:var(--bd);margin:10px 20px}
+.sb-user{padding:0 12px;margin-top:auto}
+.sb-user-card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.avatar.sm{width:32px;height:32px;border-radius:8px;font-size:11px}
+.sb-user-info{flex:1;overflow:hidden}
+.sb-user-info .nm{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-user-info .ac{font-size:10px;color:var(--t3);font-family:var(--mono)}
+.logout-btn{background:none;border:none;cursor:pointer;padding:5px;border-radius:7px;color:var(--t3);transition:color .15s;line-height:0}
+.logout-btn:hover{color:var(--red)}
+.logout-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.main-wrap{margin-left:240px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{padding:20px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd);position:sticky;top:0;background:var(--bg);z-index:50}
+.topbar-l h2{font-size:20px;font-weight:800;letter-spacing:-0.4px;margin-bottom:1px}
+.topbar-l p{font-size:12px;color:var(--t3)}
+.topbar-r{display:flex;align-items:center;gap:11px}
+.notif{width:34px;height:34px;background:var(--card);border:1px solid var(--bd);border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.notif svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.main-content{padding:26px 32px;flex:1}
+.page{display:none}.page.active{display:block}
+
+/* ===== BALANCE CARDS ===== */
+.balance-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.flip-card{height:160px;perspective:1200px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,0,.2,1);border-radius:16px}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.card-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:16px;padding:16px 18px;overflow:hidden}
+.card-front{background:linear-gradient(135deg,#0a2d6e 0%,#0063B0 60%,#0085e0 100%);display:flex;flex-direction:column;justify-content:space-between}
+.card-back{background:linear-gradient(135deg,#1a2240,#0f1d45);transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:space-between;padding:0}
+.card-face::before{content:'';position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.04);top:-70px;right:-55px;pointer-events:none}
+.card-type{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.55;margin-bottom:1px}
+.card-bal{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.card-bal sup{font-size:12px;opacity:.55;font-weight:400}
+.lc-chip-sm{width:24px;height:18px;border-radius:3px;background:linear-gradient(135deg,#d4a017,#f0c040,#d4a017);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.5px;padding:2.5px}
+.lc-chip-sm div{background:rgba(0,0,0,0.15);border-radius:1px}
+.card-num{font-family:var(--mono);font-size:11px;letter-spacing:2px;opacity:.85;margin-bottom:6px}
+.card-holder-row{display:flex;justify-content:space-between;align-items:flex-end}
+.card-holder-label{font-size:6px;opacity:.4;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+.card-holder-val{font-size:10px;font-weight:700;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.mc-rings{display:flex;flex-shrink:0}
+.mc-r{width:16px;height:16px;border-radius:50%;opacity:.9}
+.mc-r:first-child{background:#eb001b;margin-right:-6px}
+.mc-r:last-child{background:#f79e1b}
+/* Card back — compact layout */
+.card-back-strip{background:rgba(255,255,255,0.08);height:22px;width:100%;flex-shrink:0}
+.card-back-body{padding:8px 14px 10px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.back-row{margin-bottom:0}
+.back-label{font-size:7px;letter-spacing:1px;text-transform:uppercase;opacity:.4;margin-bottom:1px}
+.back-val{font-family:var(--mono);font-size:10px;color:white;letter-spacing:.5px}
+.back-trio{display:flex;gap:16px}
+.back-trio-item .back-label{font-size:7px}
+.back-trio-item .back-val{font-size:10px}
+.back-foot{display:flex;justify-content:space-between;align-items:center;padding:0 14px 8px}
+.card-hint{font-size:8px;opacity:.3;font-style:italic}
+
+/* ===== OVERVIEW LAYOUT ===== */
+.overview-layout{display:grid;grid-template-columns:1fr 300px;gap:22px}
+.overview-main{}
+.overview-side{}
+
+/* ===== QUICK ACTIONS (vertical list style like Vernox) ===== */
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;margin-bottom:18px}
+.panel-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.panel-title{font-size:14px;font-weight:700}
+.link-btn{font-size:12px;color:var(--blue3);background:none;border:none;cursor:pointer;font-weight:600}
+.link-btn:hover{text-decoration:underline}
+.sec-title{font-size:15px;font-weight:700;margin-bottom:12px}
+
+/* Quick action row */
+.qa-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;cursor:pointer;transition:background .15s;margin-bottom:2px}
+.qa-row:hover{background:rgba(255,255,255,0.05)}
+.qa-row-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.qa-row-icon svg{width:18px;height:18px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qa-row-info{flex:1}
+.qa-row-info .ql{font-size:13px;font-weight:700}
+.qa-row-info .qs{font-size:11px;color:var(--t3)}
+.qa-row-arrow{font-size:14px;color:var(--t3)}
+
+/* Quick action grid (horizontal) */
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.qa-btn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;background:var(--card);border:1px solid var(--bd);border-radius:16px;cursor:pointer;transition:all .2s}
+.qa-btn:hover{background:var(--card2);border-color:var(--bd2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.qa-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.qa-icon svg{width:19px;height:19px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qa-label{font-size:11px;font-weight:600;color:var(--t2);text-align:center}
+
+/* ===== TRANSACTIONS ===== */
+.txn-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;cursor:pointer;transition:background .15s}
+.txn-item:hover{background:rgba(255,255,255,0.04)}
+.txn-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.txn-info{flex:1;min-width:0}
+.txn-desc{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txn-meta{font-size:10px;color:var(--t3);display:flex;align-items:center;gap:6px;margin-top:1px}
+.txn-cat{background:rgba(255,255,255,0.07);border-radius:4px;padding:1px 6px;font-size:9px;font-weight:600;letter-spacing:.5px}
+.txn-amt{font-size:14px;font-weight:700;flex-shrink:0}
+.txn-amt.cr{color:var(--green)}.txn-amt.db{color:var(--text)}
+
+/* ===== SPENDING CATS ===== */
+.cat-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.cat-row:last-child{border:none}
+.cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.cat-name-wrap{flex:1}
+.cat-nm{font-size:12px;font-weight:600}
+.cat-bar{height:3px;background:var(--bd);border-radius:2px;margin-top:3px;overflow:hidden}
+.cat-fill{height:100%;border-radius:2px}
+.cat-val{font-size:12px;font-weight:700;flex-shrink:0}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.sum-card{background:rgba(255,255,255,0.03);border:1px solid var(--bd);border-radius:10px;padding:12px 13px}
+.sum-label{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--t3);margin-bottom:4px}
+.sum-val{font-size:19px;font-weight:800;letter-spacing:-.5px}
+
+/* ===== ACCOUNT INFO SIDE PANEL ===== */
+.acct-info-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:14px}
+.acct-info-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.acct-info-ico{width:42px;height:42px;border-radius:12px;background:rgba(0,99,176,0.18);border:1px solid rgba(0,99,176,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.acct-info-ico svg{width:20px;height:20px;stroke:var(--blue3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acct-info-top-text .t{font-size:14px;font-weight:700}
+.acct-info-top-text .s{font-size:11px;color:var(--t3)}
+.acct-info-field{margin-bottom:12px}
+.acct-info-field:last-child{margin-bottom:0}
+.acct-info-field .lbl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:4px}
+.acct-info-field .val{font-size:13px;font-weight:600}
+.verified-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(0,200,122,0.1);border:1px solid rgba(0,200,122,0.2);color:var(--green);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700}
+.side-action-btn{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--bd2);border-radius:10px;padding:11px;color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;margin-bottom:8px;text-align:left;display:flex;align-items:center;gap:8px}
+.side-action-btn:hover{background:rgba(255,255,255,0.09)}
+.side-action-btn svg{width:15px;height:15px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* ===== FORMS ===== */
+.form-section{max-width:680px}
+.form-header{margin-bottom:24px}
+.form-header h2{font-size:22px;font-weight:800;letter-spacing:-.5px;margin-bottom:4px}
+.form-header p{font-size:13px;color:var(--t3)}
+.frow{margin-bottom:14px}
+.frow label{display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.frow input,.frow select,.frow textarea{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--bd2);border-radius:11px;padding:12px 14px;color:var(--text);font-size:14px;outline:none;transition:border .2s,background .2s;-webkit-appearance:none}
+.frow input:focus,.frow select:focus{border-color:var(--blue2);background:rgba(0,99,176,0.07)}
+.frow input::placeholder{color:var(--t3)}
+.frow select option{background:#0f1836;color:var(--text)}
+.pfx-wrap{position:relative}
+.pfx-wrap input{padding-left:34px}
+.pfx-wrap .pfx{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--t3);pointer-events:none}
+.btn-submit{width:100%;padding:14px;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;color:white;letter-spacing:.2px}
+.btn-submit:hover{transform:translateY(-1px)}
+.ferr{background:rgba(255,69,69,0.1);border:1px solid rgba(255,69,69,0.25);border-radius:9px;padding:10px 13px;color:#ff8080;font-size:12px;margin-bottom:13px;display:none}
+.bal-chip{background:rgba(255,255,255,0.05);border:1px solid var(--bd);border-radius:10px;padding:10px 16px;display:inline-flex;align-items:center;gap:10px;margin-bottom:20px}
+.bal-chip .bl{font-size:11px;color:var(--t3);font-weight:600}
+.bal-chip .bv{font-size:18px;font-weight:800;color:var(--green)}
+
+/* ===== TRANSFER TYPE GRID ===== */
+.transfer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.transfer-card{background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:20px 18px;cursor:pointer;transition:all .2s}
+.transfer-card:hover{border-color:var(--blue2);background:var(--card2);transform:translateY(-2px)}
+.transfer-card.selected{border-color:var(--blue);background:rgba(0,99,176,0.1)}
+.tc-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:22px}
+.tc-icon svg{width:24px;height:24px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tc-name{font-size:14px;font-weight:700;margin-bottom:4px}
+.tc-desc{font-size:11px;color:var(--t3);margin-bottom:12px;line-height:1.5}
+.tc-meta{display:flex;flex-direction:column;gap:3px}
+.tc-row{display:flex;justify-content:space-between;font-size:11px}
+.tc-row .tl{color:var(--t3)}
+.tc-row .tv{font-weight:700;color:var(--text)}
+.tc-row .tv.free{color:var(--green)}
+.send-form-wrap{display:none}
+.send-form-wrap.show{display:block}
+.back-link{display:flex;align-items:center;gap:7px;color:var(--t2);cursor:pointer;margin-bottom:20px;font-size:13px;font-weight:600;transition:color .15s}
+.back-link:hover{color:var(--text)}
+.back-link svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== RECEIVE ===== */
+.acct-card{background:linear-gradient(135deg,#0a2d6e,#0063B0);border-radius:18px;padding:24px;margin-bottom:14px}
+.acct-card h4{font-size:8px;letter-spacing:2px;text-transform:uppercase;opacity:.55;margin-bottom:6px}
+.acct-num-big{font-family:var(--mono);font-size:20px;letter-spacing:3px;margin-bottom:16px}
+.copy-btn{font-size:10px;font-weight:700;letter-spacing:1px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:7px;padding:4px 11px;cursor:pointer;color:white;transition:background .15s}
+.copy-btn:hover{background:rgba(255,255,255,0.22)}
+.detail-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)}
+.detail-row:last-child{border:none}
+.detail-label{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:3px}
+.detail-val{font-family:var(--mono);font-size:13px;letter-spacing:1px}
+
+/* ===== CRYPTO PAGE ===== */
+.crypto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.crypto-card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;cursor:pointer;transition:all .2s}
+.crypto-card:hover{border-color:var(--bd2);background:var(--card2)}
+.crypto-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.crypto-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.crypto-name{font-size:14px;font-weight:700}
+.crypto-sym{font-size:11px;color:var(--t3)}
+.crypto-price{font-size:20px;font-weight:800;margin-bottom:4px;letter-spacing:-.5px}
+.crypto-change{font-size:12px;font-weight:600}
+.crypto-change.up{color:var(--green)}
+.crypto-change.down{color:var(--red)}
+.crypto-holdings{margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
+.ch-label{font-size:10px;color:var(--t3);margin-bottom:2px}
+.ch-val{font-size:13px;font-weight:700}
+.crypto-actions{display:flex;gap:8px;margin-top:10px}
+.ca-btn{flex:1;padding:8px;background:rgba(255,255,255,0.06);border:1px solid var(--bd2);border-radius:8px;color:var(--text);font-size:11px;font-weight:700;cursor:pointer;transition:all .15s}
+.ca-btn:hover{background:rgba(255,255,255,0.1)}
+.ca-btn.buy{border-color:rgba(0,200,122,0.3);color:var(--green)}
+.ca-btn.buy:hover{background:rgba(0,200,122,0.08)}
+.ca-btn.sell{border-color:rgba(255,69,69,0.3);color:var(--red)}
+.ca-btn.sell:hover{background:rgba(255,69,69,0.08)}
+.crypto-portfolio-bar{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:18px}
+.portfolio-total{font-size:32px;font-weight:800;letter-spacing:-1px;margin-bottom:4px}
+.portfolio-change{font-size:13px;font-weight:600;color:var(--green)}
+.mini-bar{display:flex;gap:3px;margin-top:14px;height:8px;border-radius:4px;overflow:hidden}
+.mini-bar-seg{height:100%;border-radius:2px}
+
+/* ===== INVESTMENTS ===== */
+.invest-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.invest-card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.invest-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.invest-name{font-size:14px;font-weight:700}
+.invest-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px}
+.invest-ret{font-size:24px;font-weight:800;margin-bottom:4px}
+.invest-sub{font-size:11px;color:var(--t3)}
+.invest-btn{width:100%;margin-top:14px;padding:10px;background:rgba(0,99,176,0.15);border:1px solid rgba(0,99,176,0.3);border-radius:9px;color:var(--blue3);font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}
+.invest-btn:hover{background:rgba(0,99,176,0.25)}
+
+/* ===== TRANSACTIONS PAGE ===== */
+.search-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:10px 14px;margin-bottom:13px}
+.search-row svg{width:14px;height:14px;stroke:var(--t3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.search-row input{flex:1;background:none;border:none;color:var(--text);font-size:13px;outline:none}
+.search-row input::placeholder{color:var(--t3)}
+.filter-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.fpill{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--bd2);background:transparent;color:var(--t2);transition:all .15s}
+.fpill.active{background:var(--blue);border-color:var(--blue);color:white}
+.fpill:hover:not(.active){background:var(--card)}
+
+/* ===== SETTINGS ===== */
+.set-section{margin-bottom:22px}
+.set-section h3{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;background:var(--card);border-radius:11px;margin-bottom:7px;border:1px solid var(--bd)}
+.set-left{display:flex;align-items:center;gap:11px}
+.set-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.set-info .lbl{font-size:13px;font-weight:600}
+.set-info .dsc{font-size:11px;color:var(--t3)}
+.toggle{width:38px;height:21px;border-radius:11px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--blue)}.toggle.off{background:rgba(255,255,255,0.12)}
+.toggle-thumb{position:absolute;top:2px;width:17px;height:17px;background:white;border-radius:9px;transition:left .2s}
+.toggle.on .toggle-thumb{left:19px}.toggle.off .toggle-thumb{left:2px}
+
+/* ===== MODAL ===== */
+.overlay{position:fixed;inset:0;background:rgba(0,5,20,0.78);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:500;animation:fIn .18s ease}
+.modal{background:var(--card);border:1px solid var(--bd2);border-radius:22px;padding:30px;width:450px;max-height:90vh;overflow-y:auto;animation:sUp .28s cubic-bezier(.34,1.56,.64,1)}
+.modal.wide{width:540px}
+.modal-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+.modal-title{font-size:19px;font-weight:800;letter-spacing:-.4px}
+.modal-sub{font-size:12px;color:var(--t3);margin-top:2px}
+.close-btn{width:28px;height:28px;background:rgba(255,255,255,0.06);border:none;border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--t2);flex-shrink:0;margin-left:10px}
+.close-btn:hover{background:rgba(255,255,255,0.12)}
+.close-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Receipt */
+.receipt{background:#fff;border-radius:14px;padding:22px;color:#111}
+.rec-hd{text-align:center;padding-bottom:16px;border-bottom:1px dashed #ddd;margin-bottom:16px}
+.rec-logo{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:9px}
+.rec-logo-ico{width:32px;height:32px;background:#0063B0;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.rec-logo-ico svg{width:17px;height:17px;fill:white}
+.rec-bank{font-size:15px;font-weight:800;color:#0063B0}
+.rec-bank span{opacity:.5;font-weight:400}
+.rec-type{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#888;font-weight:700;margin-bottom:6px}
+.rec-amount{font-size:38px;font-weight:800;letter-spacing:-1.5px;color:#111;margin-bottom:9px}
+.rec-status{display:inline-flex;align-items:center;gap:5px;background:#e8f9f1;color:#00905a;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700}
+.rec-status::before{content:'✓';font-weight:900}
+.rec-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0}
+.rec-row:last-child{border:none}
+.rec-rl{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px}
+.rec-rv{font-size:12px;font-weight:700;color:#111;font-family:'Space Mono',monospace;text-align:right;max-width:62%}
+.rec-ft{text-align:center;margin-top:16px;padding-top:12px;border-top:1px dashed #ddd}
+.rec-ft p{font-size:9px;color:#aaa;line-height:1.8}
+.rec-btns{display:flex;gap:9px;margin-top:16px}
+.rec-btns button{flex:1;padding:11px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:var(--font)}
+.rec-print{background:#0063B0;color:white}.rec-close{background:#f0f0f0;color:#444}
+/* Toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--green);color:white;padding:9px 20px;border-radius:20px;font-size:12px;font-weight:600;z-index:9999;animation:sUp .25s ease;pointer-events:none}
+/* Admin */
+.admin-sidebar{width:220px;background:#060d1c;border-right:1px solid rgba(255,50,50,0.14);display:flex;flex-direction:column;position:fixed;height:100vh;padding:24px 0;z-index:100}
+.admin-badge{display:flex;align-items:center;gap:7px;margin:0 14px 12px;background:rgba(255,50,50,0.1);border:1px solid rgba(255,50,50,0.28);border-radius:7px;padding:7px 11px}
+.admin-badge .dot{width:6px;height:6px;border-radius:50%;background:#ff4444;flex-shrink:0}
+.admin-badge span{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#ff5555}
+.a-nav{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;color:var(--t2);font-size:12px;font-weight:500;transition:all .15s;border-left:3px solid transparent;margin-bottom:1px}
+.a-nav:hover{color:var(--text);background:rgba(255,255,255,0.04)}
+.a-nav.active{color:#ff9090;background:rgba(255,50,50,0.07);border-left-color:#ff4444}
+.a-nav svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.admin-main{margin-left:220px;padding:28px;min-height:100vh;background:#04070f;flex:1}
+.admin-top{margin-bottom:22px}
+.admin-top h2{font-size:21px;font-weight:800;letter-spacing:-.5px;margin-bottom:2px}
+.admin-top p{color:var(--t3);font-size:12px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.stat-card{background:var(--surface);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.s-lbl{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.s-val{font-size:28px;font-weight:800;letter-spacing:-1px;margin-bottom:2px}
+.s-sub{font-size:11px;color:var(--t3)}
+.data-tbl{background:var(--surface);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.dt-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--bd)}
+.dt-hd span{font-weight:700;font-size:14px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:10px 16px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);background:rgba(255,255,255,0.02)}
+td{padding:12px 16px;font-size:12px;border-bottom:1px solid var(--bd);vertical-align:middle}
+tr:last-child td{border:none}
+tr:hover td{background:rgba(255,255,255,0.015)}
+.pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:.5px}
+.pill-green{background:rgba(0,200,122,0.12);color:var(--green)}
+.pill-red{background:rgba(255,69,69,0.12);color:var(--red)}
+.pill-amber{background:rgba(255,176,32,0.12);color:var(--amber)}
+.act-btn{background:rgba(255,255,255,0.06);border:1px solid var(--bd2);border-radius:6px;padding:4px 10px;font-size:10px;font-weight:600;cursor:pointer;color:var(--t2);transition:all .15s;font-family:var(--font);margin-right:4px}
+.act-btn:hover{background:rgba(255,255,255,0.1);color:var(--text)}
+.act-btn.danger{border-color:rgba(255,69,69,0.3);color:#ff8080}
+.act-btn.danger:hover{background:rgba(255,69,69,0.1)}
+.act-btn.success{border-color:rgba(0,200,122,0.3);color:var(--green)}
+.act-btn.success:hover{background:rgba(0,200,122,0.08)}
+.admin-page{display:none}.admin-page.active{display:block}
+@keyframes fIn{from{opacity:0}to{opacity:1}}
+@keyframes sUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== SEND FORM REDESIGN (Vernox-style) ===== */
+.send-page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--bd)}
+.send-page-header-left{display:flex;align-items:center;gap:12px}
+.send-back-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.06);border:1px solid var(--bd2);border-radius:9px;padding:8px 14px;color:var(--t2);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.send-back-btn:hover{background:rgba(255,255,255,0.1);color:var(--text)}
+.send-back-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.send-avail-bal{text-align:right}
+.send-avail-bal .lbl{font-size:11px;color:var(--t3);font-weight:600;margin-bottom:3px}
+.send-avail-bal .val{font-size:22px;font-weight:800;letter-spacing:-.5px;color:var(--text)}
+.send-form-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:28px;max-width:700px}
+.send-form-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.send-form-card-title{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.change-type-btn{background:rgba(255,255,255,0.06);border:1px solid var(--bd2);border-radius:9px;padding:8px 16px;color:var(--text);font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}
+.change-type-btn:hover{background:rgba(255,255,255,0.1);border-color:var(--blue2);color:var(--blue3)}
+.send-amount-field{position:relative;margin-bottom:16px}
+.send-amount-field label{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.send-amount-input{display:flex;align-items:center;background:rgba(255,255,255,0.04);border:1.5px solid var(--bd2);border-radius:12px;overflow:hidden;transition:border .2s}
+.send-amount-input:focus-within{border-color:var(--blue2)}
+.send-amount-prefix{padding:16px 16px;font-size:18px;color:var(--t3);font-weight:600;flex-shrink:0;border-right:1px solid var(--bd2)}
+.send-amount-input input{flex:1;background:none;border:none;padding:16px 16px;color:var(--text);font-size:20px;font-weight:700;outline:none;letter-spacing:-.3px}
+.send-amount-input input::placeholder{color:var(--t3);font-weight:400;font-size:18px}
+.ach-warning{display:flex;align-items:flex-start;gap:10px;background:rgba(255,176,32,0.08);border:1px solid rgba(255,176,32,0.22);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.ach-warning svg{width:16px;height:16px;stroke:var(--amber);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:2px}
+.ach-warning p{font-size:13px;color:var(--t2);line-height:1.6}
+.ach-warning a{color:var(--blue3);font-weight:700;cursor:pointer}
+.ach-warning a:hover{text-decoration:underline}
+.send-memo-field{margin-bottom:20px}
+.send-memo-field label{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.send-memo-field input{width:100%;background:rgba(255,255,255,0.04);border:1.5px solid var(--bd2);border-radius:12px;padding:14px 16px;color:var(--text);font-size:14px;outline:none;transition:border .2s}
+.send-memo-field input:focus{border-color:var(--blue2)}
+.send-memo-field input::placeholder{color:var(--t3)}
+.submit-transfer-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;border:none;border-radius:12px;padding:16px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.2px}
+.submit-transfer-btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(0,99,176,0.45)}
+.submit-transfer-btn svg{width:18px;height:18px;fill:none;stroke:white;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* recipient field for types that need it */
+.send-recipient-field{margin-bottom:16px}
+.send-recipient-field label{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.send-recipient-field input{width:100%;background:rgba(255,255,255,0.04);border:1.5px solid var(--bd2);border-radius:12px;padding:14px 16px;color:var(--text);font-size:14px;outline:none;transition:border .2s}
+.send-recipient-field input:focus{border-color:var(--blue2)}
+.send-recipient-field input::placeholder{color:var(--t3)}
+
+/* ===== LINKED ACCOUNTS PAGE ===== */
+.linked-section{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:24px;margin-bottom:18px;max-width:740px}
+.linked-section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.linked-section-left{display:flex;align-items:center;gap:14px}
+.linked-section-ico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.linked-section-ico svg{width:22px;height:22px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.linked-section-title{font-size:15px;font-weight:800;margin-bottom:2px}
+.linked-section-sub{font-size:12px;color:var(--t3)}
+.add-account-btn{display:flex;align-items:center;gap:7px;border:none;border-radius:10px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap}
+.add-account-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.add-account-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.linked-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 20px;gap:10px}
+.linked-empty-icon{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.linked-empty-icon svg{width:26px;height:26px;stroke:var(--t3);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.linked-empty h4{font-size:14px;font-weight:700;color:var(--t2)}
+.linked-empty p{font-size:12px;color:var(--t3);text-align:center;line-height:1.6;max-width:260px}
+.linked-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--bd)}
+.linked-item:last-child{border:none}
+.linked-item-icon{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.linked-item-info{flex:1}
+.linked-item-name{font-size:13px;font-weight:700}
+.linked-item-sub{font-size:11px;color:var(--t3)}
+.linked-item-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(0,200,122,0.12);color:var(--green)}
+.linked-item-remove{background:rgba(255,69,69,0.08);border:1px solid rgba(255,69,69,0.2);border-radius:8px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;color:#ff8080;transition:all .15s}
+.linked-item-remove:hover{background:rgba(255,69,69,0.15)}
+.security-notice{display:flex;align-items:flex-start;gap:10px;background:rgba(0,99,176,0.07);border:1px solid rgba(0,99,176,0.18);border-radius:12px;padding:14px 16px;max-width:740px}
+.security-notice svg{width:16px;height:16px;stroke:var(--blue3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:2px}
+.security-notice p{font-size:12px;color:var(--t2);line-height:1.7}
+.security-notice strong{color:var(--text)}
+/* Connected app item */
+.app-item{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--bd)}
+.app-item:last-child{border:none}
+.app-item-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:22px}
+.app-item-info{flex:1}
+.app-item-name{font-size:13px;font-weight:700}
+.app-item-perm{font-size:11px;color:var(--t3)}
+.app-item-actions{display:flex;gap:7px}
+.app-revoke{background:rgba(255,69,69,0.08);border:1px solid rgba(255,69,69,0.2);border-radius:7px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;color:#ff8080;transition:background .15s}
+.app-revoke:hover{background:rgba(255,69,69,0.15)}
+
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="s-login" style="display:flex">
+  <div class="login-left">
+    <div class="ll-bg1"></div><div class="ll-bg2"></div><div class="ll-grid"></div>
+    <div class="brand">
+      <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.25 3.75 10.15 9 11.35C17.25 21.15 21 16.25 21 11V5L12 1z"/></svg></div>
+      <div class="brand-name">Secure<span>Vault</span></div>
+    </div>
+    <div class="ll-hero">
+      <div class="ll-eyebrow">Digital Banking</div>
+      <h1>Your money,<br/><span>always secure.</span></h1>
+      <p>Bank smarter with real-time transfers, crypto wallet, instant bill payments, and full account visibility.</p>
+    </div>
+    <div class="ll-cards">
+      <div class="lc-card lc-card-1">
+        <div class="lc-top">
+          <div class="lc-chip"><div class="lc-chip-cell"></div><div class="lc-chip-cell"></div><div class="lc-chip-cell"></div><div class="lc-chip-cell"></div></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1" fill="rgba(255,255,255,0.55)"/></svg>
+        </div>
+        <div class="lc-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;4521</div>
+        <div class="lc-bottom">
+          <div><div class="lc-label">Card Holder</div><div class="lc-val">ALEX MORGAN</div></div>
+          <div><div class="lc-label">Expires</div><div class="lc-val">03/29</div></div>
+          <div class="lc-network"><div class="lc-circle"></div><div class="lc-circle"></div></div>
+        </div>
+      </div>
+      <div class="lc-card lc-card-2">
+        <div class="lc-top">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,0.35);text-transform:uppercase">SecureVault</div>
+          <div style="font-size:10px;font-weight:600;color:var(--blue3)">Savings</div>
+        </div>
+        <div class="lc-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;7823</div>
+        <div class="lc-bottom">
+          <div><div class="lc-label">Balance</div><div class="lc-val" style="color:var(--green)">$8,200.00</div></div>
+          <div class="lc-network"><div class="lc-circle"></div><div class="lc-circle"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ll-features">
+      <div class="ll-feat"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.25 3.75 10.15 9 11.35C17.25 21.15 21 16.25 21 11V5L12 1z"/></svg><span>256-bit Encryption</span></div>
+      <div class="ll-feat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Instant Transfers</span></div>
+      <div class="ll-feat"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>FDIC Insured</span></div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-box">
+      <div class="lb-logo">
+        <div class="lb-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.25 3.75 10.15 9 11.35C17.25 21.15 21 16.25 21 11V5L12 1z"/></svg></div>
+        <div class="lb-logo-name">Secure<span>Vault</span></div>
+      </div>
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to access your accounts and manage your finances.</p>
+      <div class="err" id="login-err"></div>
+      <div class="field"><label>Username or Email</label><input type="email" id="login-email" placeholder="Enter your email address"></div>
+      <div class="field">
+        <div class="field-row"><label>Password</label><a>Forgot password?</a></div>
+        <input type="password" id="login-pass" placeholder="Enter your password">
+      </div>
+      <button class="btn-primary" onclick="doLogin()">Sign In</button>
+      <div class="login-divider"><span>or</span></div>
+      <button class="btn-secondary">Sign in with Face ID / Biometrics</button>
+      <div class="login-footer">
+        <p>Don't have an account? <a>Open an account</a></p>
+        <div class="login-security">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          <span>Secured with 256-bit SSL encryption</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div id="s-dashboard" style="display:none;flex-direction:row">
+  <div class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.25 3.75 10.15 9 11.35C17.25 21.15 21 16.25 21 11V5L12 1z"/></svg></div>
+      <span class="sb-name">Secure<span>Vault</span></span>
+    </div>
+    <div class="nav-group-label">Main</div>
+    <div class="nav-item active" onclick="showPage('overview',this)"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V21h-6v-5H9v5H3V9.5z"/></svg>Overview</div>
+    <div class="nav-item" onclick="showPage('send',this)"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>Send Money</div>
+    <div class="nav-item" onclick="showPage('receive',this)"><svg viewBox="0 0 24 24"><path d="M12 2v13M5 9l7 7 7-7M4 21h16"/></svg>Receive</div>
+    <div class="nav-item" onclick="showPage('bills',this)"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 12l2 2 4-4"/></svg>Pay Bills</div>
+    <div class="nav-item" onclick="showPage('transactions',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Transactions</div>
+    <div class="nav-divider"></div>
+    <div class="nav-group-label">Invest & More</div>
+    <div class="nav-item" onclick="showPage('crypto',this)"><svg viewBox="0 0 24 24"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"/></svg>Crypto Wallet</div>
+    <div class="nav-item" onclick="showPage('investments',this)"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>Investments</div>
+    <div class="nav-item" onclick="showPage('linked',this)"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>Linked Accounts</div>
+    <div class="nav-item" onclick="showPage('cards',this)"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>My Cards</div>
+    <div class="nav-item" onclick="showPage('statements',this)"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Statements</div>
+    <div class="nav-divider"></div>
+    <div class="nav-item" onclick="showPage('settings',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings</div>
+    <div class="sb-user">
+      <div class="sb-user-card">
+        <div class="avatar" id="sb-avatar">AM</div>
+        <div class="sb-user-info"><div class="nm" id="sb-name">Alex Morgan</div><div class="ac" id="sb-acct">**** 4521</div></div>
+        <button class="logout-btn" onclick="doLogout()"><svg viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-wrap">
+    <div class="topbar">
+      <div class="topbar-l"><h2 id="page-title">Overview</h2><p id="page-date"></p></div>
+      <div class="topbar-r">
+        <div class="notif"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+        <div class="avatar sm" id="top-avatar">AM</div>
+      </div>
+    </div>
+    <div class="main-content">
+
+      <!-- OVERVIEW -->
+      <div id="page-overview" class="page active">
+        <div class="balance-grid">
+          <!-- Checking Card -->
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="card-face card-front">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div><div class="card-type">SecureVault Checking</div><div style="font-size:8px;opacity:.35;letter-spacing:1px">VISA DEBIT</div></div>
+                  <div style="text-align:right"><div style="font-size:8px;opacity:.4;letter-spacing:1px;margin-bottom:3px">BALANCE</div><div class="card-bal" id="bal-checking"><sup>$</sup>12,450.75</div></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="lc-chip-sm"><div></div><div></div><div></div><div></div></div>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r=".8" fill="rgba(255,255,255,0.45)"/></svg>
+                </div>
+                <div>
+                  <div class="card-num" id="card-num-c">•••• &nbsp;•••• &nbsp;•••• &nbsp;4521</div>
+                  <div class="card-holder-row">
+                    <div><div class="card-holder-label">Card Holder</div><div class="card-holder-val" id="ch-checking">ALEX MORGAN</div></div>
+                    <div><div class="card-holder-label">Expires</div><div class="card-holder-val" style="font-family:var(--mono)">03/29</div></div>
+                    <div class="mc-rings"><div class="mc-r"></div><div class="mc-r"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-face card-back">
+                <div class="card-back-strip"></div>
+                <div class="card-back-body">
+                  <div>
+                    <div class="back-row"><div class="back-label">Account Number</div><div class="back-val" id="back-acct-c">4521 0000 1234 5678</div></div>
+                    <div class="back-row" style="margin-top:6px"><div class="back-label">Routing Number</div><div class="back-val">021 000 021</div></div>
+                  </div>
+                  <div class="back-trio">
+                    <div class="back-trio-item"><div class="back-label">CVV</div><div class="back-val">•••</div></div>
+                    <div class="back-trio-item"><div class="back-label">Network</div><div class="back-val">VISA</div></div>
+                    <div class="back-trio-item"><div class="back-label">Type</div><div class="back-val">Debit</div></div>
+                  </div>
+                </div>
+                <div class="back-foot"><span style="font-size:7px;opacity:.3">FDIC Insured</span><span class="card-hint">← Flip back</span></div>
+              </div>
+            </div>
+          </div>
+          <!-- Savings Card -->
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="card-face card-front" style="background:linear-gradient(135deg,#0a3d28 0%,#006644 60%,#00885a 100%)">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div><div class="card-type">SecureVault Savings</div><div style="font-size:8px;opacity:.35;letter-spacing:1px">HIGH-YIELD · 4.50% APY</div></div>
+                  <div style="text-align:right"><div style="font-size:8px;opacity:.4;letter-spacing:1px;margin-bottom:3px">BALANCE</div><div class="card-bal" id="bal-savings"><sup>$</sup>8,200.00</div></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="lc-chip-sm"><div></div><div></div><div></div><div></div></div>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r=".8" fill="rgba(255,255,255,0.45)"/></svg>
+                </div>
+                <div>
+                  <div class="card-num" id="card-num-s">•••• &nbsp;•••• &nbsp;•••• &nbsp;7823</div>
+                  <div class="card-holder-row">
+                    <div><div class="card-holder-label">Card Holder</div><div class="card-holder-val" id="ch-savings">ALEX MORGAN</div></div>
+                    <div><div class="card-holder-label">Expires</div><div class="card-holder-val" style="font-family:var(--mono)">08/31</div></div>
+                    <div class="mc-rings"><div class="mc-r"></div><div class="mc-r"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-face card-back" style="background:linear-gradient(135deg,#0a3d28,#072b1c)">
+                <div class="card-back-strip"></div>
+                <div class="card-back-body">
+                  <div>
+                    <div class="back-row"><div class="back-label">Account Number</div><div class="back-val" id="back-acct-s">4521 0000 1234 5678</div></div>
+                    <div class="back-row" style="margin-top:6px"><div class="back-label">Routing Number</div><div class="back-val">021 000 021</div></div>
+                  </div>
+                  <div class="back-trio">
+                    <div class="back-trio-item"><div class="back-label">APY Rate</div><div class="back-val" style="color:#00c87a">4.50%</div></div>
+                    <div class="back-trio-item"><div class="back-label">Type</div><div class="back-val">Savings</div></div>
+                    <div class="back-trio-item"><div class="back-label">Interest</div><div class="back-val">Monthly</div></div>
+                  </div>
+                </div>
+                <div class="back-foot"><span style="font-size:7px;opacity:.3">FDIC Insured</span><span class="card-hint">← Flip back</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions horizontal strip -->
+        <div class="qa-grid">
+          <div class="qa-btn" onclick="showPage('send',document.querySelector('.nav-item:nth-child(5)'))">
+            <div class="qa-icon" style="background:#0a2d6e"><svg viewBox="0 0 24 24" stroke="#4da6ff"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg></div>
+            <span class="qa-label">Send Money</span>
+          </div>
+          <div class="qa-btn" onclick="showPage('receive',document.querySelector('.nav-item:nth-child(6)'))">
+            <div class="qa-icon" style="background:#0a3d28"><svg viewBox="0 0 24 24" stroke="#00c87a"><path d="M12 2v13M5 9l7 7 7-7M4 21h16"/></svg></div>
+            <span class="qa-label">Receive</span>
+          </div>
+          <div class="qa-btn" onclick="showPage('bills',document.querySelector('.nav-item:nth-child(7)'))">
+            <div class="qa-icon" style="background:#3d1a0a"><svg viewBox="0 0 24 24" stroke="#ffb020"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <span class="qa-label">Pay Bills</span>
+          </div>
+          <div class="qa-btn" onclick="showPage('crypto',document.querySelector('.nav-item:nth-child(11)'))">
+            <div class="qa-icon" style="background:#1a0a3d"><svg viewBox="0 0 24 24" stroke="#b880ff"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"/></svg></div>
+            <span class="qa-label">Crypto</span>
+          </div>
+          <div class="qa-btn" onclick="showPage('investments',document.querySelector('.nav-item:nth-child(12)'))">
+            <div class="qa-icon" style="background:#0a3d1a"><svg viewBox="0 0 24 24" stroke="#00c87a"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+            <span class="qa-label">Invest</span>
+          </div>
+          <div class="qa-btn" onclick="showPage('cards',document.querySelector('.nav-item:nth-child(13)'))">
+            <div class="qa-icon" style="background:#1a2a3d"><svg viewBox="0 0 24 24" stroke="#4da6ff"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg></div>
+            <span class="qa-label">My Cards</span>
+          </div>
+          <div class="qa-btn" onclick="showPage('transactions',document.querySelector('.nav-item:nth-child(8)'))">
+            <div class="qa-icon" style="background:#2a1a3d"><svg viewBox="0 0 24 24" stroke="#b880ff"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <span class="qa-label">History</span>
+          </div>
+          <div class="qa-btn" onclick="showPage('statements',document.querySelector('.nav-item:nth-child(14)'))">
+            <div class="qa-icon" style="background:#3d2a0a"><svg viewBox="0 0 24 24" stroke="#ffb020"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div>
+            <span class="qa-label">Statements</span>
+          </div>
+        </div>
+
+        <div class="overview-layout">
+          <div>
+            <div class="panel">
+              <div class="panel-hd"><span class="panel-title">Recent Transactions</span><button class="link-btn" onclick="showPage('transactions',document.querySelector('.nav-item:nth-child(8)'))">View all →</button></div>
+              <div id="recent-txns"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title" style="margin-bottom:14px">Spending Breakdown</div>
+              <div id="spending-cats"></div>
+            </div>
+          </div>
+          <div>
+            <!-- Account Info -->
+            <div class="acct-info-card" id="acct-info-side">
+              <div class="acct-info-top">
+                <div class="acct-info-ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                <div class="acct-info-top-text"><div class="t">Account Info</div><div class="s">Your details</div></div>
+              </div>
+              <div class="acct-info-field"><div class="lbl">Name</div><div class="val" id="ai-name">Alex Morgan</div></div>
+              <div class="acct-info-field"><div class="lbl">Email</div><div class="val" id="ai-email" style="font-size:12px">alex@demo.com</div></div>
+              <div class="acct-info-field"><div class="lbl">Account Status</div><div class="verified-badge" style="margin-top:3px">✓ Verified</div></div>
+            </div>
+            <!-- Linked Accounts -->
+            <div class="acct-info-card">
+              <div class="acct-info-top">
+                <div class="acct-info-ico" style="background:rgba(184,128,255,0.12);border-color:rgba(184,128,255,0.22)"><svg viewBox="0 0 24 24" style="stroke:var(--purple)"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
+                <div class="acct-info-top-text"><div class="t">Linked Accounts</div><div class="s">External banks & apps</div></div>
+              </div>
+              <button class="side-action-btn"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>Manage Linked Accounts</button>
+            </div>
+            <!-- Statements -->
+            <div class="acct-info-card">
+              <div class="acct-info-top">
+                <div class="acct-info-ico" style="background:rgba(0,200,122,0.1);border-color:rgba(0,200,122,0.2)"><svg viewBox="0 0 24 24" style="stroke:var(--green)"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                <div class="acct-info-top-text"><div class="t">Statements</div><div class="s">Documents & tax forms</div></div>
+              </div>
+              <button class="side-action-btn" onclick="showPage('statements',document.querySelector('.nav-item:nth-child(14)'))"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>View Statements</button>
+            </div>
+            <!-- Summary -->
+            <div class="panel">
+              <div class="panel-title" style="margin-bottom:4px">Account Summary</div>
+              <div class="sum-grid" id="sum-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEND MONEY PAGE -->
+      <div id="page-send" class="page">
+
+        <!-- STEP 1: Choose Transfer Type -->
+        <div id="transfer-type-select">
+          <div class="form-header"><h2>Send Money</h2><p>Choose a transfer method to get started</p></div>
+          <div class="transfer-grid">
+            <div class="transfer-card" onclick="selectTransfer('internal',this)">
+              <div class="tc-icon" style="background:rgba(0,99,176,0.15)"><svg viewBox="0 0 24 24" stroke="var(--blue3)"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg></div>
+              <div class="tc-name">Internal Transfer</div><div class="tc-desc">Between your own accounts</div>
+              <div class="tc-meta"><div class="tc-row"><span class="tl">Fee:</span><span class="tv free">Free</span></div><div class="tc-row"><span class="tl">Time:</span><span class="tv">Instant</span></div></div>
+            </div>
+            <div class="transfer-card" onclick="selectTransfer('p2p',this)">
+              <div class="tc-icon" style="background:rgba(0,200,122,0.12)"><svg viewBox="0 0 24 24" stroke="var(--green)"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+              <div class="tc-name">P2P Transfer</div><div class="tc-desc">To another SecureVault user</div>
+              <div class="tc-meta"><div class="tc-row"><span class="tl">Fee:</span><span class="tv free">Free</span></div><div class="tc-row"><span class="tl">Time:</span><span class="tv">Instant</span></div></div>
+            </div>
+            <div class="transfer-card" onclick="selectTransfer('ach',this)">
+              <div class="tc-icon" style="background:rgba(255,176,32,0.12)"><svg viewBox="0 0 24 24" stroke="var(--amber)"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+              <div class="tc-name">ACH Transfer</div><div class="tc-desc">Bank-to-bank transfer</div>
+              <div class="tc-meta"><div class="tc-row"><span class="tl">Fee:</span><span class="tv free">Free</span></div><div class="tc-row"><span class="tl">Time:</span><span class="tv">1–3 business days</span></div></div>
+            </div>
+            <div class="transfer-card" onclick="selectTransfer('zelle',this)">
+              <div class="tc-icon" style="background:rgba(106,27,154,0.2)"><div style="font-size:22px;font-weight:900;color:#9c4dcc;font-family:sans-serif">Z</div></div>
+              <div class="tc-name">Zelle</div><div class="tc-desc">Send money instantly to anyone</div>
+              <div class="tc-meta"><div class="tc-row"><span class="tl">Fee:</span><span class="tv free">Free</span></div><div class="tc-row"><span class="tl">Time:</span><span class="tv">Minutes</span></div></div>
+            </div>
+            <div class="transfer-card" onclick="selectTransfer('paypal',this)">
+              <div class="tc-icon" style="background:rgba(0,48,135,0.22)"><div style="font-size:22px;font-weight:900;color:#4da6ff;font-family:sans-serif">P</div></div>
+              <div class="tc-name">PayPal</div><div class="tc-desc">Send via PayPal account</div>
+              <div class="tc-meta"><div class="tc-row"><span class="tl">Fee:</span><span class="tv free">Free</span></div><div class="tc-row"><span class="tl">Time:</span><span class="tv">Instant</span></div></div>
+            </div>
+            <div class="transfer-card" onclick="selectTransfer('cashapp',this)">
+              <div class="tc-icon" style="background:rgba(0,212,83,0.15)"><div style="font-size:22px;font-weight:900;color:#00d453;font-family:sans-serif">$</div></div>
+              <div class="tc-name">Cash App</div><div class="tc-desc">Send via $Cashtag</div>
+              <div class="tc-meta"><div class="tc-row"><span class="tl">Fee:</span><span class="tv free">Free</span></div><div class="tc-row"><span class="tl">Time:</span><span class="tv">Instant</span></div></div>
+            </div>
+            <div class="transfer-card" onclick="selectTransfer('wire',this)">
+              <div class="tc-icon" style="background:rgba(255,69,69,0.12)"><svg viewBox="0 0 24 24" stroke="var(--red)"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.67 19.79 19.79 0 01.1 2H3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L4.09 9.9a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+              <div class="tc-name">Wire Transfer</div><div class="tc-desc">Domestic wire transfer</div>
+              <div class="tc-meta"><div class="tc-row"><span class="tl">Fee:</span><span class="tv">$25.00</span></div><div class="tc-row"><span class="tl">Time:</span><span class="tv">Same day</span></div></div>
+            </div>
+            <div class="transfer-card" onclick="selectTransfer('intl',this)">
+              <div class="tc-icon" style="background:rgba(255,69,69,0.12)"><svg viewBox="0 0 24 24" stroke="var(--red)"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div>
+              <div class="tc-name">International Wire</div><div class="tc-desc">Send money worldwide</div>
+              <div class="tc-meta"><div class="tc-row"><span class="tl">Fee:</span><span class="tv">$45.00</span></div><div class="tc-row"><span class="tl">Time:</span><span class="tv">1–5 business days</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Transfer Form — shown after picking type -->
+        <div id="send-form-area" class="send-form-wrap">
+          <!-- Page header: back btn left, available balance right -->
+          <div class="send-page-header">
+            <div class="send-page-header-left">
+              <button class="send-back-btn" onclick="backToTransferTypes()">
+                <svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                Back
+              </button>
+              <h2 style="font-size:20px;font-weight:800;letter-spacing:-.4px">Send Money</h2>
+            </div>
+            <div class="send-avail-bal">
+              <div class="lbl">Available Balance</div>
+              <div class="val" id="send-bal">$12,450.75</div>
+            </div>
+          </div>
+
+          <div class="send-form-card">
+            <!-- Card header: transfer type name + Change Type button -->
+            <div class="send-form-card-header">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div id="send-form-icon2" style="width:38px;height:38px;border-radius:10px;background:rgba(0,99,176,0.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0"></div>
+                <div class="send-form-card-title" id="send-form-title2">Transfer</div>
+              </div>
+              <button class="change-type-btn" onclick="backToTransferTypes()">Change Type</button>
+            </div>
+
+            <div class="ferr" id="send-err"></div>
+
+            <!-- Amount -->
+            <div class="send-amount-field">
+              <label>Amount</label>
+              <div class="send-amount-input">
+                <span class="send-amount-prefix">$</span>
+                <input type="number" id="send-amount" placeholder="0.00" min="0.01" step="0.01">
+              </div>
+            </div>
+
+            <!-- ACH no-linked-accounts warning (shown for ach type) -->
+            <div class="ach-warning" id="ach-warning" style="display:none">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <p>No linked accounts. <a onclick="showPage('linked',document.querySelector('.nav-item[onclick*=linked]'))">Link an account</a> first.</p>
+            </div>
+
+            <!-- Recipient (hidden for ACH which uses linked accounts) -->
+            <div class="send-recipient-field" id="send-to-field">
+              <label id="send-to-label2">Recipient</label>
+              <input type="text" id="send-to" placeholder="Name, email or handle">
+            </div>
+
+            <!-- Memo -->
+            <div class="send-memo-field">
+              <label>Memo (Optional)</label>
+              <input type="text" id="send-note" placeholder="What's this for?">
+            </div>
+
+            <button class="submit-transfer-btn" onclick="doSend()">
+              <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+              Submit Transfer
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECEIVE -->
+      <div id="page-receive" class="page">
+        <div style="max-width:520px">
+          <div class="acct-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><span style="font-size:15px;font-weight:800">Your Account Details</span><button class="copy-btn" onclick="copyText('','Account details')">Copy All</button></div>
+            <h4>Account Number</h4><div class="acct-num-big" id="recv-acct">4521 0000 1234 5678</div>
+            <div style="display:flex;gap:40px"><div><h4>Routing Number</h4><div style="font-family:var(--mono);font-size:16px;letter-spacing:2px;margin-top:4px">021 000 021</div></div><div><h4>Account Holder</h4><div style="font-size:14px;font-weight:700;margin-top:4px" id="recv-name">Alex Morgan</div></div></div>
+          </div>
+          <div class="panel" style="margin-bottom:14px">
+            <div class="panel-title" style="margin-bottom:12px">Share Details</div>
+            <div class="detail-row"><div><div class="detail-label">Account Number</div><div class="detail-val" id="recv-acct2">4521 0000 1234 5678</div></div><button class="copy-btn" style="background:rgba(0,99,176,0.12);border-color:rgba(0,99,176,0.3);color:var(--blue3)" onclick="copyEl('recv-acct2','Account number')">Copy</button></div>
+            <div class="detail-row"><div><div class="detail-label">Routing Number</div><div class="detail-val">021 000 021</div></div><button class="copy-btn" style="background:rgba(0,99,176,0.12);border-color:rgba(0,99,176,0.3);color:var(--blue3)" onclick="copyText('021 000 021','Routing number')">Copy</button></div>
+          </div>
+          <div style="background:rgba(0,200,122,0.07);border:1px solid rgba(0,200,122,0.18);border-radius:14px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start">
+            <span style="font-size:17px;flex-shrink:0">🔒</span>
+            <div><div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:2px">Secure Account Details</div><div style="font-size:11px;color:var(--t2);line-height:1.7">Your account details are encrypted and secure. Share only with trusted parties. SecureVault will never ask for your full account number via email or SMS.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAY BILLS -->
+      <div id="page-bills" class="page">
+        <div class="form-section">
+          <div class="panel" style="max-width:520px">
+            <div style="display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--bd);margin-bottom:20px">
+              <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#3d1a0a,#8a4400);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 12l2 2 4-4"/></svg></div>
+              <div><div style="font-size:16px;font-weight:800">Pay a Bill</div><div style="font-size:12px;color:var(--t3)">Payments processed immediately</div></div>
+            </div>
+            <div class="bal-chip"><span class="bl">Available Balance:</span><span class="bv" id="bills-bal">$12,450.75</span></div>
+            <div class="ferr" id="bills-err"></div>
+            <div class="frow"><label>Biller / Payee</label><select id="bills-biller"><option value="">Select a biller...</option><option>Electric Company</option><option>Water & Sewage</option><option>Internet Provider</option><option>Gas Company</option><option>Phone / Mobile</option><option>Insurance Premium</option><option>Mortgage / Rent</option><option>Credit Card Payment</option><option>Cable TV</option><option>Other</option></select></div>
+            <div class="frow"><label>Account Number at Biller</label><input type="text" id="bills-acct" placeholder="Your account number with this biller"></div>
+            <div class="frow"><label>Payment Amount</label><div class="pfx-wrap"><span class="pfx">$</span><input type="number" id="bills-amount" placeholder="0.00" min="0.01" step="0.01"></div></div>
+            <button class="btn-submit" style="background:linear-gradient(135deg,#8a4400,#c07000)" onclick="doBills()">Pay Bill →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LINKED ACCOUNTS PAGE -->
+      <div id="page-linked" class="page">
+        <!-- External Bank Accounts -->
+        <div class="linked-section">
+          <div class="linked-section-header">
+            <div class="linked-section-left">
+              <div class="linked-section-ico" style="background:rgba(0,99,176,0.14);border:1px solid rgba(0,99,176,0.22)">
+                <svg viewBox="0 0 24 24" style="stroke:var(--blue3)"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+              </div>
+              <div>
+                <div class="linked-section-title">External Bank Accounts</div>
+                <div class="linked-section-sub">Link external accounts for transfers</div>
+              </div>
+            </div>
+            <button class="add-account-btn" style="background:var(--blue);color:white" onclick="openAddAccountModal()">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Account
+            </button>
+          </div>
+          <!-- Empty state (shown when no accounts) -->
+          <div class="linked-empty" id="ext-accounts-empty">
+            <div class="linked-empty-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+            </div>
+            <h4>No external accounts linked</h4>
+            <p>Add an external bank account to get started with ACH transfers</p>
+          </div>
+          <!-- Linked accounts list -->
+          <div id="ext-accounts-list" style="display:none"></div>
+        </div>
+
+        <!-- Connected Apps -->
+        <div class="linked-section">
+          <div class="linked-section-header">
+            <div class="linked-section-left">
+              <div class="linked-section-ico" style="background:rgba(184,128,255,0.12);border:1px solid rgba(184,128,255,0.22)">
+                <svg viewBox="0 0 24 24" style="stroke:var(--purple)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <div>
+                <div class="linked-section-title">Connected Apps</div>
+                <div class="linked-section-sub">Manage third-party app access</div>
+              </div>
+            </div>
+            <button class="add-account-btn" style="background:var(--purple);color:white" onclick="openConnectAppModal()">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Connect App
+            </button>
+          </div>
+          <!-- Empty state -->
+          <div class="linked-empty" id="apps-empty">
+            <div class="linked-empty-icon">
+              <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h4>No apps connected</h4>
+            <p>Connect apps to enhance your banking experience</p>
+          </div>
+          <!-- Apps list -->
+          <div id="apps-list" style="display:none"></div>
+        </div>
+
+        <!-- Security Notice -->
+        <div class="security-notice">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.25 3.75 10.15 9 11.35C17.25 21.15 21 16.25 21 11V5L12 1z"/></svg>
+          <p><strong>Security Notice:</strong> Only connect apps and accounts you trust. Review permissions carefully before granting access. SecureVault uses bank-level encryption for all linked accounts.</p>
+        </div>
+      </div>
+
+      <!-- TRANSACTIONS -->
+      <div id="page-transactions" class="page">
+        <div class="search-row"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" id="txn-search" placeholder="Search transactions..." oninput="filterTxns()"></div>
+        <div class="filter-pills" id="filter-pills"></div>
+        <div class="panel">
+          <div class="panel-hd"><span class="panel-title" id="txn-count">0 Transactions</span><span style="font-size:11px;color:var(--t3)">Click for details & receipt</span></div>
+          <div id="all-txns"></div>
+        </div>
+      </div>
+
+      <!-- CRYPTO WALLET -->
+      <div id="page-crypto" class="page">
+        <div class="crypto-portfolio-bar">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+            <div><div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:6px">Crypto Portfolio Value</div><div class="portfolio-total" id="crypto-total">$3,284.20</div><div class="portfolio-change">▲ +$124.50 (3.94%) today</div></div>
+            <button class="btn-submit" style="background:linear-gradient(135deg,var(--blue),var(--blue2));width:auto;padding:10px 20px;font-size:13px" onclick="openCryptoBuyModal()">+ Buy Crypto</button>
+          </div>
+          <div class="mini-bar" id="crypto-mini-bar"></div>
+        </div>
+        <div class="crypto-grid" id="crypto-grid"></div>
+        <div class="panel">
+          <div class="panel-hd"><span class="panel-title">Crypto Transactions</span></div>
+          <div id="crypto-txns"></div>
+        </div>
+      </div>
+
+      <!-- INVESTMENTS -->
+      <div id="page-investments" class="page">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:6px">Total Portfolio Value</div><div style="font-size:32px;font-weight:800;letter-spacing:-1px">$18,450.00</div><div style="font-size:13px;color:var(--green);font-weight:600">▲ +$1,243.20 (7.22%) all time</div></div>
+          <button class="btn-submit" style="background:linear-gradient(135deg,#00a362,var(--green));width:auto;padding:10px 20px;font-size:13px" onclick="showToast('Investment feature coming soon!')">+ Add Investment</button>
+        </div>
+        <div class="invest-grid" id="invest-grid"></div>
+      </div>
+
+      <!-- MY CARDS -->
+      <div id="page-cards" class="page">
+        <div style="max-width:680px">
+          <div class="balance-grid" style="margin-bottom:24px">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+              <div class="flip-inner">
+                <div class="card-face card-front"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="card-type">SecureVault Checking</div><div style="font-size:8px;opacity:.35;letter-spacing:1px">VISA DEBIT</div></div><div style="text-align:right"><div style="font-size:8px;opacity:.4;letter-spacing:1px;margin-bottom:3px">BALANCE</div><div class="card-bal" id="cards-bal-c"><sup>$</sup>12,450.75</div></div></div><div style="display:flex;align-items:center;gap:10px"><div class="lc-chip-sm"><div></div><div></div><div></div><div></div></div></div><div><div class="card-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;4521</div><div class="card-holder-row"><div><div class="card-holder-label">Card Holder</div><div class="card-holder-val" id="cards-ch-c">ALEX MORGAN</div></div><div><div class="card-holder-label">Expires</div><div class="card-holder-val" style="font-family:var(--mono)">03/29</div></div><div class="mc-rings"><div class="mc-r"></div><div class="mc-r"></div></div></div></div></div>
+                <div class="card-face card-back"><div class="card-back-strip"></div><div class="card-back-body"><div><div class="back-row"><div class="back-label">Account Number</div><div class="back-val" id="cards-acct-c">4521 0000 1234 5678</div></div><div class="back-row" style="margin-top:6px"><div class="back-label">Routing Number</div><div class="back-val">021 000 021</div></div></div><div class="back-trio"><div class="back-trio-item"><div class="back-label">CVV</div><div class="back-val">•••</div></div><div class="back-trio-item"><div class="back-label">Network</div><div class="back-val">VISA</div></div><div class="back-trio-item"><div class="back-label">Status</div><div class="back-val" style="color:var(--green)">Active</div></div></div></div><div class="back-foot"><span style="font-size:7px;opacity:.3">FDIC Insured</span><span class="card-hint">← Flip</span></div></div>
+              </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+              <div class="flip-inner">
+                <div class="card-face card-front" style="background:linear-gradient(135deg,#0a3d28,#006644,#00885a)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="card-type">SecureVault Savings</div><div style="font-size:8px;opacity:.35;letter-spacing:1px">HIGH-YIELD · 4.50% APY</div></div><div style="text-align:right"><div style="font-size:8px;opacity:.4;letter-spacing:1px;margin-bottom:3px">BALANCE</div><div class="card-bal" id="cards-bal-s"><sup>$</sup>8,200.00</div></div></div><div style="display:flex;align-items:center;gap:10px"><div class="lc-chip-sm"><div></div><div></div><div></div><div></div></div></div><div><div class="card-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;7823</div><div class="card-holder-row"><div><div class="card-holder-label">Card Holder</div><div class="card-holder-val" id="cards-ch-s">ALEX MORGAN</div></div><div><div class="card-holder-label">Expires</div><div class="card-holder-val" style="font-family:var(--mono)">08/31</div></div><div class="mc-rings"><div class="mc-r"></div><div class="mc-r"></div></div></div></div></div>
+                <div class="card-face card-back" style="background:linear-gradient(135deg,#0a3d28,#072b1c)"><div class="card-back-strip"></div><div class="card-back-body"><div><div class="back-row"><div class="back-label">Account Number</div><div class="back-val" id="cards-acct-s">4521 0000 1234 5678</div></div><div class="back-row" style="margin-top:6px"><div class="back-label">APY Rate</div><div class="back-val" style="color:#00c87a">4.50%</div></div></div><div class="back-trio"><div class="back-trio-item"><div class="back-label">Type</div><div class="back-val">Savings</div></div><div class="back-trio-item"><div class="back-label">Status</div><div class="back-val" style="color:var(--green)">Active</div></div></div></div><div class="back-foot"><span style="font-size:7px;opacity:.3">FDIC Insured</span><span class="card-hint">← Flip</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title" style="margin-bottom:14px">Card Controls</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <button class="side-action-btn" onclick="showToast('Card lock toggled')"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Lock / Unlock Card</button>
+              <button class="side-action-btn" onclick="showToast('New virtual card created!')"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>Create Virtual Card</button>
+              <button class="side-action-btn" onclick="showToast('Spending limit updated')"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Set Spending Limits</button>
+              <button class="side-action-btn" onclick="showToast('Card reported!')"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Report Lost / Stolen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATEMENTS -->
+      <div id="page-statements" class="page">
+        <div style="max-width:700px">
+          <!-- Generate Custom Statement -->
+          <div class="panel" style="margin-bottom:18px">
+            <div class="panel-hd">
+              <span class="panel-title">Generate Statement of Account</span>
+              <span style="font-size:11px;color:var(--t3)">Choose any date range</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:flex-end">
+              <div>
+                <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:7px">From Date</label>
+                <input type="date" id="stmt-from" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--bd2);border-radius:10px;padding:11px 13px;color:var(--text);font-size:13px;outline:none;transition:border .2s;-webkit-appearance:none;color-scheme:dark">
+              </div>
+              <div>
+                <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:7px">To Date</label>
+                <input type="date" id="stmt-to" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--bd2);border-radius:10px;padding:11px 13px;color:var(--text);font-size:13px;outline:none;transition:border .2s;-webkit-appearance:none;color-scheme:dark">
+              </div>
+              <div>
+                <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:7px">Account</label>
+                <select id="stmt-acct" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--bd2);border-radius:10px;padding:11px 13px;color:var(--text);font-size:13px;outline:none;-webkit-appearance:none">
+                  <option value="all">All Accounts</option>
+                  <option value="checking">Checking Only</option>
+                  <option value="savings">Savings Only</option>
+                </select>
+              </div>
+              <button onclick="generateStatement()" style="background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;border:none;border-radius:10px;padding:11px 20px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;height:42px" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">
+                Generate PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Monthly Statements -->
+          <div class="panel" style="margin-bottom:18px">
+            <div class="panel-hd">
+              <span class="panel-title">Monthly Statements</span>
+              <span style="font-size:11px;color:var(--t3)">Last 12 months</span>
+            </div>
+            <div id="statements-list"></div>
+          </div>
+
+          <!-- Tax Documents -->
+          <div class="panel">
+            <div class="panel-hd"><span class="panel-title">Tax Documents</span><span style="font-size:11px;color:var(--t3)">2025 Tax Year</span></div>
+            <div class="detail-row">
+              <div>
+                <div style="font-size:13px;font-weight:600">Form 1099-INT — Interest Income 2025</div>
+                <div style="font-size:11px;color:var(--t3);margin-top:2px">SecureVault Savings Account · APY 4.50%</div>
+              </div>
+              <button class="copy-btn" style="background:rgba(0,99,176,0.12);border-color:rgba(0,99,176,0.3);color:var(--blue3);padding:7px 16px;font-size:12px" onclick="generate1099('INT')">Download PDF</button>
+            </div>
+            <div class="detail-row">
+              <div>
+                <div style="font-size:13px;font-weight:600">Form 1099-B — Investment Proceeds 2025</div>
+                <div style="font-size:11px;color:var(--t3);margin-top:2px">SecureVault Investments Portfolio</div>
+              </div>
+              <button class="copy-btn" style="background:rgba(0,99,176,0.12);border-color:rgba(0,99,176,0.3);color:var(--blue3);padding:7px 16px;font-size:12px" onclick="generate1099('B')">Download PDF</button>
+            </div>
+            <div class="detail-row">
+              <div>
+                <div style="font-size:13px;font-weight:600">Year-End Summary 2025</div>
+                <div style="font-size:11px;color:var(--t3);margin-top:2px">All accounts · Annual overview</div>
+              </div>
+              <button class="copy-btn" style="background:rgba(0,99,176,0.12);border-color:rgba(0,99,176,0.3);color:var(--blue3);padding:7px 16px;font-size:12px" onclick="generateYearEnd()">Download PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="page-settings" class="page">
+        <div style="max-width:540px">
+          <div class="set-section"><h3>Account Information</h3>
+            <div class="set-row"><div class="set-left"><div class="set-ico" style="background:#0a2d6e">👤</div><div class="set-info"><div class="lbl" id="set-name">Alex Morgan</div><div class="dsc">Full Name</div></div></div></div>
+            <div class="set-row"><div class="set-left"><div class="set-ico" style="background:#0a3d28">✉️</div><div class="set-info"><div class="lbl" id="set-email">alex@demo.com</div><div class="dsc">Email Address</div></div></div></div>
+            <div class="set-row"><div class="set-left"><div class="set-ico" style="background:#2a1a3d">🏦</div><div class="set-info"><div class="lbl" id="set-acct">**** 4521</div><div class="dsc">Account Number</div></div></div></div>
+            <div class="set-row"><div class="set-left"><div class="set-ico" style="background:#3d1a0a">📅</div><div class="set-info"><div class="lbl" id="set-joined">Jan 15, 2022</div><div class="dsc">Member Since</div></div></div></div>
+          </div>
+          <div class="set-section"><h3>Security</h3>
+            <div class="set-row"><div class="set-left"><div class="set-info"><div class="lbl">Two-Factor Authentication</div><div class="dsc">Enabled via authenticator app</div></div></div><div class="toggle on" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="toggle-thumb"></div></div></div>
+            <div class="set-row"><div class="set-left"><div class="set-info"><div class="lbl">Login Notifications</div><div class="dsc">Email alerts for new sign-ins</div></div></div><div class="toggle on" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="toggle-thumb"></div></div></div>
+            <div class="set-row"><div class="set-left"><div class="set-info"><div class="lbl">Biometric Login</div><div class="dsc">Fingerprint or Face ID</div></div></div><div class="toggle off" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="toggle-thumb"></div></div></div>
+          </div>
+          <div class="set-section"><h3>Notifications</h3>
+            <div class="set-row"><div class="set-left"><div class="set-info"><div class="lbl">Transaction Alerts</div><div class="dsc">Notify for every transaction</div></div></div><div class="toggle on" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="toggle-thumb"></div></div></div>
+            <div class="set-row"><div class="set-left"><div class="set-info"><div class="lbl">Crypto Price Alerts</div><div class="dsc">Alert when prices change 5%</div></div></div><div class="toggle on" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="toggle-thumb"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN ===== -->
+<div id="s-admin" style="display:none;flex-direction:row">
+  <div class="admin-sidebar">
+    <div class="sb-brand" style="padding:0 16px;margin-bottom:8px"><div class="sb-icon" style="background:#8B0000"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div><span class="sb-name">Admin<span>Panel</span></span></div>
+    <div class="admin-badge"><div class="dot"></div><span>Administrator</span></div>
+    <div class="a-nav active" onclick="showAdminPage('a-dashboard',this)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</div>
+    <div class="a-nav" onclick="showAdminPage('a-users',this)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75M9 7a4 4 0 100 8 4 4 0 000-8z"/></svg>All Users</div>
+    <div class="a-nav" onclick="showAdminPage('a-transactions',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Transactions</div>
+    <div class="a-nav" onclick="showAdminPage('a-create',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>Create Account</div>
+    <div style="margin-top:auto;padding:0 12px"><button onclick="doLogout()" style="width:100%;background:rgba(255,50,50,0.1);border:1px solid rgba(255,50,50,0.22);color:#ff8080;border-radius:9px;padding:9px;cursor:pointer;font-size:12px;font-weight:600;font-family:var(--font)">⬑ Sign Out</button></div>
+  </div>
+  <div class="admin-main">
+    <div id="a-dashboard" class="admin-page active">
+      <div class="admin-top"><h2>System Overview</h2><p>SecureVault Bank Administration</p></div>
+      <div class="stat-grid" id="a-stats"></div>
+      <div class="data-tbl"><div class="dt-hd"><span>Recent Activity</span></div><table><thead><tr><th>User</th><th>Description</th><th>Date</th><th>Amount</th><th>Type</th></tr></thead><tbody id="a-recent"></tbody></table></div>
+    </div>
+    <div id="a-users" class="admin-page">
+      <div class="admin-top"><h2>All Users</h2><p id="a-user-count"></p></div>
+      <div class="data-tbl"><table><thead><tr><th>User</th><th>Email</th><th>Checking</th><th>Savings</th><th>Status</th><th>Actions</th></tr></thead><tbody id="a-users-table"></tbody></table></div>
+    </div>
+    <div id="a-transactions" class="admin-page">
+      <div class="admin-top"><h2>All Transactions</h2><p id="a-txn-count"></p></div>
+      <div class="data-tbl"><table><thead><tr><th>TXN ID</th><th>User</th><th>Description</th><th>Category</th><th>Date</th><th>Amount</th></tr></thead><tbody id="a-txns-table"></tbody></table></div>
+    </div>
+    <div id="a-create" class="admin-page">
+      <div class="admin-top"><h2>Create New Account</h2><p>Add a new user to the system</p></div>
+      <div class="panel" style="max-width:480px">
+        <div class="ferr" id="create-err"></div>
+        <div class="frow"><label>Full Name</label><input type="text" id="c-name" placeholder="John Doe"></div>
+        <div class="frow"><label>Email Address</label><input type="email" id="c-email" placeholder="john@example.com"></div>
+        <div class="frow"><label>Password</label><input type="password" id="c-pass" placeholder="Minimum 6 characters"></div>
+        <div class="frow"><label>Initial Checking Balance ($)</label><div class="pfx-wrap"><span class="pfx">$</span><input type="number" id="c-checking" placeholder="0.00" min="0"></div></div>
+        <div class="frow"><label>Initial Savings Balance ($)</label><div class="pfx-wrap"><span class="pfx">$</span><input type="number" id="c-savings" placeholder="0.00" min="0"></div></div>
+        <button class="btn-submit" style="background:linear-gradient(135deg,var(--blue),var(--blue2))" onclick="doCreateUser()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal-overlay" class="overlay" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal wide" id="modal-box">
+    <div class="modal-hd"><div><div class="modal-title" id="modal-title">Receipt</div><div class="modal-sub" id="modal-sub"></div></div><button class="close-btn" onclick="closeModal()"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div id="toast" class="toast" style="display:none"></div>
+
+<script>
+const ADMIN_CREDS={email:'admin@securevault.com',password:'ADMIN2024'};
+let users=[
+  {id:'u1',name:'Alex Morgan',email:'alex@demo.com',password:'demo123',
+   acctNum:'4521 0000 1234 5678',acctDisplay:'**** 4521',routing:'021 000 021',
+   checking:12450.75,savings:8200.00,avatar:'AM',status:'active',joined:'Jan 15, 2022',
+   crypto:{BTC:0.05,ETH:1.2,SOL:15,USDC:500},
+   txns:[
+    {id:'t1',txnId:'TXN45218A3B',type:'credit',amount:3200,desc:'Direct Deposit — Acme Corp',date:'2026-03-14',cat:'Income'},
+    {id:'t2',txnId:'TXN23114C2D',type:'debit',amount:120.50,desc:'Bill Pay — City Electric',date:'2026-03-13',cat:'Bills'},
+    {id:'t3',txnId:'TXN98734E5F',type:'debit',amount:45.00,desc:'Pret A Manger',date:'2026-03-12',cat:'Food & Dining'},
+    {id:'t4',txnId:'TXN67213G4H',type:'credit',amount:500,desc:'Transfer from Jane Smith',date:'2026-03-10',cat:'Transfer'},
+    {id:'t5',txnId:'TXN55512I6J',type:'debit',amount:89.99,desc:'Netflix Subscription',date:'2026-03-09',cat:'Entertainment'},
+    {id:'t6',txnId:'TXN33127K8L',type:'debit',amount:1250.00,desc:'Rent Payment',date:'2026-03-01',cat:'Housing'},
+    {id:'t7',txnId:'TXN12098M0N',type:'debit',amount:62.40,desc:'Whole Foods Market',date:'2026-02-28',cat:'Groceries'},
+    {id:'t8',txnId:'TXN98001P1Q',type:'credit',amount:100.00,desc:'Cashback Reward',date:'2026-02-27',cat:'Other'},
+  ]},
+  {id:'u2',name:'Jane Smith',email:'jane@demo.com',password:'demo456',
+   acctNum:'7823 0000 5678 9012',acctDisplay:'**** 7823',routing:'021 000 021',
+   checking:5830.20,savings:15000.00,avatar:'JS',status:'active',joined:'Jun 20, 2021',
+   crypto:{BTC:0.02,ETH:0.5,SOL:5,USDC:200},
+   txns:[
+    {id:'t9',txnId:'TXN89432R2S',type:'credit',amount:2800,desc:'Direct Deposit — TechCo',date:'2026-03-14',cat:'Income'},
+    {id:'t10',txnId:'TXN55671T3U',type:'debit',amount:500,desc:'Transfer to Alex Morgan',date:'2026-03-10',cat:'Transfer'},
+    {id:'t11',txnId:'TXN34219V4W',type:'debit',amount:234.56,desc:'Amazon Purchase',date:'2026-03-08',cat:'Shopping'},
+  ]}
+];
+
+const CRYPTO_DATA=[
+  {sym:'BTC',name:'Bitcoin',icon:'₿',color:'#f7931a',price:64200,change:2.3},
+  {sym:'ETH',name:'Ethereum',icon:'Ξ',color:'#627eea',price:3180,change:-0.8},
+  {sym:'SOL',name:'Solana',icon:'◎',color:'#9945ff',price:142,change:5.1},
+  {sym:'USDC',name:'USD Coin',icon:'$',color:'#2775ca',price:1.00,change:0.01},
+  {sym:'BNB',name:'BNB',icon:'B',color:'#f0b90b',price:568,change:1.4},
+  {sym:'XRP',name:'XRP',icon:'✕',color:'#346aa9',price:0.58,change:-1.2},
+];
+const INVEST_DATA=[
+  {name:'S&P 500 Index Fund',ticker:'VOO',ret:'+18.4%',val:'$8,200',badge:'Low Risk',bc:'rgba(0,200,122,0.15)',btc:'var(--green)'},
+  {name:'Tech Growth ETF',ticker:'QQQ',ret:'+24.1%',val:'$4,500',badge:'Moderate',bc:'rgba(255,176,32,0.15)',btc:'var(--amber)'},
+  {name:'Dividend Income Fund',ticker:'VYM',ret:'+11.2%',val:'$3,250',badge:'Low Risk',bc:'rgba(0,200,122,0.15)',btc:'var(--green)'},
+  {name:'Emerging Markets ETF',ticker:'VWO',ret:'+6.8%',val:'$2,500',badge:'High Risk',bc:'rgba(255,69,69,0.12)',btc:'var(--red)'},
+];
+
+const CAT_COLORS={Income:'#00c87a',Bills:'#ffb020',Transfer:'#4da6ff',Entertainment:'#b880ff',Housing:'#ff8080',Groceries:'#80ffb0',Shopping:'#ff80d0','Food & Dining':'#ffb066',Crypto:'#f7931a',Other:'#888888'};
+const CAT_ICONS={Income:'💰',Bills:'🏠',Transfer:'↔️',Entertainment:'🎬',Housing:'🏡',Groceries:'🛒',Shopping:'🛍️','Food & Dining':'🍽️',Crypto:'₿',Other:'📋'};
+
+let currentUser=null;
+let selectedTransferType=null;
+
+const fmt=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const today=()=>new Date().toISOString().split('T')[0];
+const nowStr=()=>new Date().toLocaleString('en-US',{month:'long',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const genId=()=>'TXN'+Math.random().toString(36).substr(2,8).toUpperCase();
+const genConf=()=>'CONF-'+Math.random().toString(36).substr(2,10).toUpperCase();
+const getUser=()=>users.find(u=>u.id===currentUser.id);
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent='✓ '+msg;t.style.display='block';setTimeout(()=>t.style.display='none',2400);}
+
+function showScreen(id){
+  ['s-login','s-dashboard','s-admin'].forEach(sid=>{const el=document.getElementById(sid);if(el)el.style.display='none';});
+  const el=document.getElementById(id);
+  el.style.display='flex';
+  if(id==='s-dashboard'||id==='s-admin') el.style.flexDirection='row';
+}
+
+document.getElementById('login-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('login-email').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+function doLogin(){
+  const email=document.getElementById('login-email').value.trim();
+  const pass=document.getElementById('login-pass').value;
+  const errEl=document.getElementById('login-err');
+  errEl.style.display='none';
+  if(email===ADMIN_CREDS.email&&pass===ADMIN_CREDS.password){showScreen('s-admin');renderAdmin();return;}
+  const u=users.find(u=>u.email.toLowerCase()===email.toLowerCase()&&u.password===pass);
+  if(!u){errEl.textContent='⚠ Invalid email or password.';errEl.style.display='block';return;}
+  currentUser=u;showScreen('s-dashboard');initDashboard();
+}
+function doLogout(){currentUser=null;showScreen('s-login');}
+
+function initDashboard(){
+  const u=getUser();
+  document.getElementById('sb-avatar').textContent=u.avatar;
+  document.getElementById('sb-name').textContent=u.name;
+  document.getElementById('sb-acct').textContent=u.acctDisplay;
+  document.getElementById('top-avatar').textContent=u.avatar;
+  const hr=new Date().getHours();
+  const gr=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+  document.getElementById('page-title').textContent=gr+', '+u.name.split(' ')[0];
+  document.getElementById('page-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  updateBalanceDisplays();
+  document.getElementById('recv-acct').textContent=u.acctNum;
+  document.getElementById('recv-acct2').textContent=u.acctNum;
+  document.getElementById('recv-name').textContent=u.name;
+  document.getElementById('set-name').textContent=u.name;
+  document.getElementById('set-email').textContent=u.email;
+  document.getElementById('set-acct').textContent=u.acctDisplay;
+  document.getElementById('set-joined').textContent=u.joined;
+  document.getElementById('ai-name').textContent=u.name;
+  document.getElementById('ai-email').textContent=u.email;
+  ['ch-checking','ch-savings','cards-ch-c','cards-ch-s'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=u.name.toUpperCase();});
+  ['back-acct-c','back-acct-s','cards-acct-c','cards-acct-s'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=u.acctNum;});
+  renderOverview();renderCrypto();renderInvestments();renderStatements();renderTxnPage();
+}
+
+function updateBalanceDisplays(){
+  const u=getUser();
+  const f=v=>'<sup>$</sup>'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  ['bal-checking','cards-bal-c'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=f(u.checking);});
+  ['bal-savings','cards-bal-s'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=f(u.savings);});
+  const sb=document.getElementById('send-bal');if(sb)sb.textContent=fmt(u.checking);
+  const bb=document.getElementById('bills-bal');if(bb)bb.textContent=fmt(u.checking);
+}
+
+function showPage(pageId,navEl){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+pageId).classList.add('active');
+  if(navEl)navEl.classList.add('active');
+  const titles={overview:'Overview',send:'Send Money',receive:'Receive Money',bills:'Pay Bills',transactions:'Transaction History',crypto:'Crypto Wallet',investments:'Investments',cards:'My Cards',statements:'Statements',linked:'Linked Accounts',settings:'Settings'};
+  const u=getUser();const hr=new Date().getHours();const gr=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+  document.getElementById('page-title').textContent=pageId==='overview'?gr+', '+u.name.split(' ')[0]:titles[pageId]||pageId;
+  if(pageId==='overview')renderOverview();
+  if(pageId==='transactions')renderTxnPage();
+  if(pageId==='crypto')renderCrypto();
+  if(pageId==='investments')renderInvestments();
+  if(pageId==='send'){document.getElementById('transfer-type-select').style.display='block';document.getElementById('send-form-area').classList.remove('show');}
+  if(pageId==='linked')renderLinkedAccounts();
+  updateBalanceDisplays();
+}
+
+// ===== OVERVIEW =====
+function renderOverview(){
+  const u=getUser();
+  document.getElementById('recent-txns').innerHTML=u.txns.slice(0,5).map(t=>txnRow(t,true)).join('');
+  const cats={};u.txns.filter(t=>t.type==='debit').forEach(t=>cats[t.cat]=(cats[t.cat]||0)+t.amount);
+  const total=Object.values(cats).reduce((a,b)=>a+b,0);
+  const sorted=Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  document.getElementById('spending-cats').innerHTML=sorted.map(([cat,amt])=>`<div class="cat-row"><div class="cat-dot" style="background:${CAT_COLORS[cat]||'#888'}"></div><div class="cat-name-wrap"><div class="cat-nm">${cat}</div><div class="cat-bar"><div class="cat-fill" style="width:${(amt/total*100).toFixed(0)}%;background:${CAT_COLORS[cat]||'#888'}"></div></div></div><div class="cat-val">${fmt(amt)}</div></div>`).join('');
+  const mI=u.txns.filter(t=>t.type==='credit'&&t.date>='2026-03-01').reduce((a,t)=>a+t.amount,0);
+  const mS=u.txns.filter(t=>t.type==='debit'&&t.date>='2026-03-01').reduce((a,t)=>a+t.amount,0);
+  document.getElementById('sum-grid').innerHTML=[
+    {label:'Total Balance',val:fmt(u.checking+u.savings),color:'var(--blue3)'},
+    {label:'Monthly Income',val:fmt(mI),color:'var(--green)'},
+    {label:'Monthly Spend',val:fmt(mS),color:'var(--red)'},
+    {label:'Transactions',val:u.txns.length,color:'var(--amber)'},
+  ].map(s=>`<div class="sum-card"><div class="sum-label">${s.label}</div><div class="sum-val" style="color:${s.color}">${s.val}</div></div>`).join('');
+}
+function txnRow(t,small){
+  const cc=CAT_COLORS[t.cat]||'#888';
+  return `<div class="txn-item" onclick="openTxnDetail('${t.id}')"><div class="txn-ico" style="background:${cc}20">${CAT_ICONS[t.cat]||'📋'}</div><div class="txn-info"><div class="txn-desc">${t.desc}</div><div class="txn-meta"><span>${fmtDate(t.date)}</span><span class="txn-cat" style="background:${cc}22;color:${cc}">${t.cat}</span>${!small?`<span style="font-family:var(--mono);font-size:9px;color:var(--t3)">${t.txnId}</span>`:''}</div></div><div class="txn-amt ${t.type==='credit'?'cr':'db'}">${t.type==='credit'?'+':'-'}${fmt(t.amount)}</div></div>`;
+}
+
+// ===== TRANSFER TYPE =====
+function selectTransfer(type,card){
+  selectedTransferType=type;
+  document.querySelectorAll('.transfer-card').forEach(c=>c.classList.remove('selected'));
+  card.classList.add('selected');
+  const configs={
+    internal:{title:'Internal Transfer',icon:'🔄',placeholder:'Enter destination account number',label:'Destination Account',showRecipient:true,showAchWarn:false},
+    p2p:{title:'P2P Transfer',icon:'👤',placeholder:'Recipient name or email',label:'Recipient',showRecipient:true,showAchWarn:false},
+    ach:{title:'ACH Transfer',icon:'🏦',placeholder:'Recipient account number',label:'Recipient Account',showRecipient:linkedAccounts.length>0,showAchWarn:linkedAccounts.length===0},
+    zelle:{title:'Zelle',icon:'<span style="font-weight:900;color:#9c4dcc;font-size:17px">Z</span>',placeholder:'Phone number or email',label:'Zelle — Phone or Email',showRecipient:true,showAchWarn:false},
+    paypal:{title:'PayPal',icon:'<span style="font-weight:900;color:#4da6ff;font-size:17px">P</span>',placeholder:'PayPal email or @username',label:'PayPal — Email or Username',showRecipient:true,showAchWarn:false},
+    cashapp:{title:'Cash App',icon:'<span style="font-weight:900;color:#00d453;font-size:17px">$</span>',placeholder:'$Cashtag — e.g. $johndoe',label:'Cash App — $Cashtag',showRecipient:true,showAchWarn:false},
+    wire:{title:'Wire Transfer',icon:'📞',placeholder:'Recipient bank & account number',label:'Recipient Bank Account',showRecipient:true,showAchWarn:false},
+    intl:{title:'International Wire',icon:'🌍',placeholder:'IBAN / SWIFT / recipient details',label:'IBAN or SWIFT / Recipient',showRecipient:true,showAchWarn:false},
+  };
+  const cfg=configs[type]||configs.p2p;
+  // Update new send form
+  document.getElementById('send-form-icon2').innerHTML=cfg.icon;
+  document.getElementById('send-form-title2').textContent=cfg.title;
+  const toField=document.getElementById('send-to-field');
+  const achWarn=document.getElementById('ach-warning');
+  if(toField) toField.style.display=cfg.showRecipient?'block':'none';
+  if(achWarn) achWarn.style.display=cfg.showAchWarn?'flex':'none';
+  if(document.getElementById('send-to-label2')) document.getElementById('send-to-label2').textContent=cfg.label;
+  if(document.getElementById('send-to')) document.getElementById('send-to').placeholder=cfg.placeholder;
+  setTimeout(()=>{
+    document.getElementById('transfer-type-select').style.display='none';
+    document.getElementById('send-form-area').classList.add('show');
+    updateBalanceDisplays();
+  },120);
+}
+function backToTransferTypes(){
+  document.getElementById('transfer-type-select').style.display='block';
+  document.getElementById('send-form-area').classList.remove('show');
+  selectedTransferType=null;
+}
+function doSend(){
+  const u=getUser();
+  const to=document.getElementById('send-to').value.trim();
+  const amount=parseFloat(document.getElementById('send-amount').value);
+  const note=document.getElementById('send-note').value.trim();
+  const err=document.getElementById('send-err');err.style.display='none';
+  if(!to||!amount||amount<=0){err.textContent='⚠ Please fill in all required fields.';err.style.display='block';return;}
+  if(amount>u.checking){err.textContent='⚠ Insufficient funds in checking account.';err.style.display='block';return;}
+  const typeLabels={internal:'Internal Transfer',p2p:'P2P Transfer',ach:'ACH Transfer',zelle:'Zelle',paypal:'PayPal',cashapp:'Cash App',wire:'Wire Transfer',intl:'International Wire'};
+  const txnId=genId(),conf=genConf();
+  const txn={id:'t'+Date.now(),txnId,type:'debit',amount,desc:`${typeLabels[selectedTransferType]||'Transfer'} to ${to}`,date:today(),cat:'Transfer',note};
+  addTxn(u.id,txn,-amount);
+  const recip=users.find(u2=>u2.name.toLowerCase()===to.toLowerCase()||u2.email.toLowerCase()===to.toLowerCase());
+  if(recip){const ct={id:'t'+(Date.now()+1),txnId:genId(),type:'credit',amount,desc:`Transfer from ${u.name}`,date:today(),cat:'Transfer'};addTxn(recip.id,ct,amount);}
+  document.getElementById('send-to').value='';document.getElementById('send-amount').value='';document.getElementById('send-note').value='';
+  backToTransferTypes();
+  const rec={txnId,conf,type:typeLabels[selectedTransferType]||'Transfer',amount,from:u.name,fromAccount:u.acctDisplay,to,date:nowStr(),status:'Completed',note};
+  openReceipt(rec);updateBalanceDisplays();renderOverview();
+}
+function doBills(){
+  const u=getUser();
+  const biller=document.getElementById('bills-biller').value;
+  const acct=document.getElementById('bills-acct').value.trim();
+  const amount=parseFloat(document.getElementById('bills-amount').value);
+  const err=document.getElementById('bills-err');err.style.display='none';
+  if(!biller||!acct||!amount||amount<=0){err.textContent='⚠ Please fill in all required fields.';err.style.display='block';return;}
+  if(amount>u.checking){err.textContent='⚠ Insufficient funds.';err.style.display='block';return;}
+  const txnId=genId(),conf=genConf();
+  const txn={id:'t'+Date.now(),txnId,type:'debit',amount,desc:'Bill Pay — '+biller,date:today(),cat:'Bills'};
+  addTxn(u.id,txn,-amount);
+  document.getElementById('bills-biller').value='';document.getElementById('bills-acct').value='';document.getElementById('bills-amount').value='';
+  openReceipt({txnId,conf,type:'Bill Payment',amount,from:u.name,fromAccount:u.acctDisplay,to:biller,billerAccount:acct,date:nowStr(),status:'Completed'});
+  updateBalanceDisplays();renderOverview();
+}
+function addTxn(userId,txn,delta){const ui=users.findIndex(u=>u.id===userId);if(ui===-1)return;users[ui].txns.unshift(txn);users[ui].checking=Math.round((users[ui].checking+delta)*100)/100;}
+
+// ===== CRYPTO =====
+function renderCrypto(){
+  const u=getUser();
+  let totalVal=0;
+  const holdings=u.crypto||{};
+  document.getElementById('crypto-grid').innerHTML=CRYPTO_DATA.map(c=>{
+    const held=holdings[c.sym]||0;
+    const val=held*c.price;totalVal+=val;
+    const up=c.change>=0;
+    return `<div class="crypto-card">
+      <div class="crypto-top"><div class="crypto-icon" style="background:${c.color}22;color:${c.color};font-weight:900;font-size:18px">${c.icon}</div><div><div class="crypto-name">${c.name}</div><div class="crypto-sym">${c.sym}</div></div></div>
+      <div class="crypto-price">${fmt(c.price)}</div>
+      <div class="crypto-change ${up?'up':'down'}">${up?'▲':'▼'} ${Math.abs(c.change)}%</div>
+      <div class="crypto-holdings"><div class="ch-label">Your Holdings</div><div class="ch-val">${held} ${c.sym} <span style="color:var(--t3);font-weight:400">≈ ${fmt(val)}</span></div></div>
+      <div class="crypto-actions">
+        <button class="ca-btn buy" onclick="openCryptoTrade('buy','${c.sym}','${c.name}',${c.price})">Buy</button>
+        <button class="ca-btn sell" onclick="openCryptoTrade('sell','${c.sym}','${c.name}',${c.price})">Sell</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('crypto-total').textContent=fmt(totalVal);
+  const colors=CRYPTO_DATA.map(c=>c.color);
+  document.getElementById('crypto-mini-bar').innerHTML=CRYPTO_DATA.map((c,i)=>`<div class="mini-bar-seg" style="background:${colors[i]};flex:${(holdings[c.sym]||0)*c.price+0.1}"></div>`).join('');
+  document.getElementById('crypto-txns').innerHTML=getUser().txns.filter(t=>t.cat==='Crypto').slice(0,5).map(t=>txnRow(t,false)).join('')||'<div style="text-align:center;padding:20px;color:var(--t3);font-size:13px">No crypto transactions yet</div>';
+}
+function openCryptoTrade(action,sym,name,price){
+  const html=`
+    <div style="margin-bottom:16px">
+      <div style="font-size:14px;color:var(--t2);margin-bottom:14px">${action==='buy'?'Buy':'Sell'} <strong>${name} (${sym})</strong> at <strong>${fmt(price)}</strong>/coin</div>
+      <div class="frow"><label>Amount in USD</label><div class="pfx-wrap"><span class="pfx">$</span><input type="number" id="crypto-usd" placeholder="0.00" min="1" step="0.01" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--bd2);border-radius:11px;padding:12px 14px 12px 34px;color:var(--text);font-size:14px;outline:none"></div></div>
+      <div style="font-size:12px;color:var(--t3);margin-top:6px" id="crypto-coins-preview">≈ 0 ${sym}</div>
+    </div>
+    <button class="btn-submit" style="background:linear-gradient(135deg,${action==='buy'?'#00a362,var(--green)':'#c02020,var(--red)'})" onclick="executeCryptoTrade('${action}','${sym}','${name}',${price})">${action==='buy'?'Buy':'Sell'} ${name}</button>`;
+  openModal(`${action==='buy'?'Buy':'Sell'} ${sym}`,`Market ${action} · ${fmt(price)} per ${sym}`,html);
+  setTimeout(()=>{const inp=document.getElementById('crypto-usd');if(inp)inp.addEventListener('input',()=>{const v=parseFloat(inp.value)||0;document.getElementById('crypto-coins-preview').textContent=`≈ ${(v/price).toFixed(6)} ${sym}`;});},100);
+}
+function executeCryptoTrade(action,sym,name,price){
+  const usd=parseFloat(document.getElementById('crypto-usd').value);if(!usd||usd<=0)return;
+  const u=getUser();const coins=usd/price;
+  if(action==='buy'&&usd>u.checking){showToast('Insufficient funds!');return;}
+  const ui=users.findIndex(x=>x.id===u.id);
+  if(action==='buy'){users[ui].checking=Math.round((u.checking-usd)*100)/100;users[ui].crypto[sym]=(u.crypto[sym]||0)+coins;}
+  else{if((u.crypto[sym]||0)<coins){showToast('Insufficient '+sym+'!');return;}users[ui].crypto[sym]=(u.crypto[sym]||0)-coins;users[ui].checking=Math.round((u.checking+usd)*100)/100;}
+  const txn={id:'t'+Date.now(),txnId:genId(),type:action==='buy'?'debit':'credit',amount:usd,desc:`${action==='buy'?'Bought':'Sold'} ${coins.toFixed(6)} ${sym}`,date:today(),cat:'Crypto'};
+  users[ui].txns.unshift(txn);
+  closeModal();renderCrypto();updateBalanceDisplays();
+  showToast(`${action==='buy'?'Bought':'Sold'} ${coins.toFixed(4)} ${sym} for ${fmt(usd)}`);
+}
+function openCryptoBuyModal(){openCryptoTrade('buy','BTC','Bitcoin',64200);}
+
+// ===== INVESTMENTS =====
+function renderInvestments(){
+  document.getElementById('invest-grid').innerHTML=INVEST_DATA.map(inv=>`
+    <div class="invest-card">
+      <div class="invest-top"><div class="invest-name">${inv.name}<div style="font-size:10px;color:var(--t3);font-weight:500;font-family:var(--mono)">${inv.ticker}</div></div><div class="invest-badge" style="background:${inv.bc};color:${inv.btc}">${inv.badge}</div></div>
+      <div class="invest-ret" style="color:var(--green)">${inv.ret}</div>
+      <div class="invest-sub">Portfolio Value: <strong>${inv.val}</strong></div>
+      <button class="invest-btn" onclick="showToast('Viewing ${inv.name}...')">View Details →</button>
+    </div>`).join('');
+}
+
+// ===== STATEMENTS =====
+function renderStatements(){
+  const now=new Date();
+  const months=[];
+  for(let i=0;i<12;i++){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    months.push({label:d.toLocaleDateString('en-US',{month:'long',year:'numeric'}),month:d.getMonth()+1,year:d.getFullYear()});
+  }
+  document.getElementById('statements-list').innerHTML=months.map((m,i)=>`
+    <div class="detail-row">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:34px;height:34px;border-radius:9px;background:rgba(0,99,176,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600">${m.label} Statement</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:1px">Checking & Savings accounts · PDF</div>
+        </div>
+      </div>
+      <button class="copy-btn" style="background:rgba(0,99,176,0.12);border-color:rgba(0,99,176,0.3);color:var(--blue3);padding:7px 16px;font-size:12px" onclick="generateMonthlyStatement(${m.month},${m.year},'${m.label}')">
+        Download
+      </button>
+    </div>`).join('');
+  // Set default date range (current month)
+  const y=now.getFullYear(),mo=String(now.getMonth()+1).padStart(2,'0');
+  const firstDay=`${y}-${mo}-01`;
+  const lastDay=new Date(y,now.getMonth()+1,0).toISOString().split('T')[0];
+  const fromEl=document.getElementById('stmt-from');
+  const toEl=document.getElementById('stmt-to');
+  if(fromEl&&!fromEl.value) fromEl.value=firstDay;
+  if(toEl&&!toEl.value) toEl.value=lastDay;
+}
+
+function generateMonthlyStatement(month,year,label){
+  const u=getUser();
+  // Filter transactions for that month/year
+  const monthTxns=u.txns.filter(t=>{
+    const d=new Date(t.date+'T12:00:00');
+    return d.getMonth()+1===month&&d.getFullYear()===year;
+  });
+  printStatement(u,monthTxns,label+' Statement',
+    new Date(year,month-1,1).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),
+    new Date(year,month,0).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})
+  );
+}
+
+function generateStatement(){
+  const u=getUser();
+  const from=document.getElementById('stmt-from').value;
+  const to=document.getElementById('stmt-to').value;
+  const acctFilter=document.getElementById('stmt-acct').value;
+  if(!from||!to){showToast('Please select a date range');return;}
+  if(from>to){showToast('Start date must be before end date');return;}
+  const filtered=u.txns.filter(t=>t.date>=from&&t.date<=to);
+  const fromLabel=new Date(from+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const toLabel=new Date(to+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  printStatement(u,filtered,'Statement of Account',fromLabel,toLabel,acctFilter);
+}
+
+function printStatement(u,txns,title,fromDate,toDate,acctFilter){
+  const credits=txns.filter(t=>t.type==='credit').reduce((a,t)=>a+t.amount,0);
+  const debits=txns.filter(t=>t.type==='debit').reduce((a,t)=>a+t.amount,0);
+  const net=credits-debits;
+  const fmtS=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+  const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+
+  const txnRows=txns.length>0
+    ? txns.map(t=>`
+        <tr style="border-bottom:1px solid #f0f0f0">
+          <td style="padding:9px 12px;font-size:12px;color:#555">${fmtD(t.date)}</td>
+          <td style="padding:9px 12px;font-size:12px;color:#111;font-weight:500">${t.desc}</td>
+          <td style="padding:9px 12px;font-size:11px"><span style="background:${t.cat==='Income'?'#e8f9f1':t.cat==='Bills'?'#fff8e6':t.cat==='Transfer'?'#e8f0fb':'#f5f5f5'};color:${t.cat==='Income'?'#00905a':t.cat==='Bills'?'#b45309':t.cat==='Transfer'?'#1a56c4':'#555'};padding:2px 8px;border-radius:20px;font-weight:600">${t.cat}</span></td>
+          <td style="padding:9px 12px;font-size:12px;text-align:right;font-weight:700;color:${t.type==='credit'?'#00905a':'#111'}">${t.type==='credit'?'+':'-'}${fmtS(t.amount)}</td>
+        </tr>`).join('')
+    : `<tr><td colspan="4" style="text-align:center;padding:28px;color:#aaa;font-size:13px">No transactions in this period</td></tr>`;
+
+  const html=`<!DOCTYPE html>\x3Chtml>\x3Chead><title>${title}\x3C/title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+  \x3Cstyle>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Manrope',sans-serif;background:#fff;color:#111;padding:40px 48px;max-width:800px;margin:0 auto}
+    @media print{body{padding:20px}@page{margin:0.5in}}
+  \x3C/style>\x3C/head>\x3Cbody>
+  
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:36px;padding-bottom:24px;border-bottom:2px solid #0063B0">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="width:44px;height:44px;background:#0063B0;border-radius:12px;display:flex;align-items:center;justify-content:center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 1L3 5v6c0 5.25 3.75 10.15 9 11.35C17.25 21.15 21 16.25 21 11V5L12 1z"/></svg>
+      </div>
+      <div>
+        <div style="font-size:20px;font-weight:800;color:#0063B0;letter-spacing:-.5px">SecureVault Bank</div>
+        <div style="font-size:11px;color:#888;margin-top:1px">Member FDIC · NMLS #123456</div>
+      </div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:18px;font-weight:800;color:#111;letter-spacing:-.3px">${title}</div>
+      <div style="font-size:12px;color:#888;margin-top:3px">${fromDate} — ${toDate}</div>
+      <div style="font-size:11px;color:#aaa;margin-top:2px">Generated: ${new Date().toLocaleString('en-US',{month:'long',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'})}</div>
+    </div>
+  </div>
+
+  
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px">
+    <div style="background:#f8faff;border:1px solid #e0e8ff;border-radius:12px;padding:16px 20px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;margin-bottom:10px">Account Holder</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:3px">${u.name}</div>
+      <div style="font-size:12px;color:#555;margin-bottom:2px">${u.email}</div>
+      <div style="font-size:12px;color:#555">Account: ${u.acctDisplay}</div>
+    </div>
+    <div style="background:#f8faff;border:1px solid #e0e8ff;border-radius:12px;padding:16px 20px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;margin-bottom:10px">Account Summary</div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px;color:#555">Checking Balance</span><span style="font-size:12px;font-weight:700">${fmtS(u.checking)}</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px;color:#555">Savings Balance</span><span style="font-size:12px;font-weight:700">${fmtS(u.savings)}</span></div>
+      <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px solid #e0e8ff"><span style="font-size:12px;font-weight:600;color:#0063B0">Total Balance</span><span style="font-size:13px;font-weight:800;color:#0063B0">${fmtS(u.checking+u.savings)}</span></div>
+    </div>
+  </div>
+
+  
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px">
+    <div style="background:#e8f9f1;border:1px solid #b0ecd5;border-radius:10px;padding:14px 16px;text-align:center">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#00905a;margin-bottom:6px">Total Credits</div>
+      <div style="font-size:20px;font-weight:800;color:#00905a">+${fmtS(credits)}</div>
+    </div>
+    <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:14px 16px;text-align:center">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#dc2626;margin-bottom:6px">Total Debits</div>
+      <div style="font-size:20px;font-weight:800;color:#dc2626">-${fmtS(debits)}</div>
+    </div>
+    <div style="background:${net>=0?'#e8f0fb':'#fef2f2'};border:1px solid ${net>=0?'#b0c8f5':'#fecaca'};border-radius:10px;padding:14px 16px;text-align:center">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:${net>=0?'#1a56c4':'#dc2626'};margin-bottom:6px">Net Flow</div>
+      <div style="font-size:20px;font-weight:800;color:${net>=0?'#1a56c4':'#dc2626'}">${net>=0?'+':''}${fmtS(net)}</div>
+    </div>
+  </div>
+
+  
+  <div style="margin-bottom:28px">
+    <div style="font-size:13px;font-weight:800;color:#111;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px">Transaction History (${txns.length} transactions)</div>
+    <table style="width:100%;border-collapse:collapse;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden">
+      <thead>
+        <tr style="background:#f8faff">
+          <th style="text-align:left;padding:10px 12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888">Date</th>
+          <th style="text-align:left;padding:10px 12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888">Description</th>
+          <th style="text-align:left;padding:10px 12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888">Category</th>
+          <th style="text-align:right;padding:10px 12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888">Amount</th>
+        </tr>
+      </thead>
+      <tbody>${txnRows}</tbody>
+    </table>
+  </div>
+
+  
+  <div style="border-top:1px solid #e5e7eb;padding-top:16px;display:flex;justify-content:space-between;align-items:center">
+    <div style="font-size:10px;color:#aaa;line-height:1.8">SecureVault Bank NA · 1234 Finance Ave, New York, NY 10001<br>Customer Service: 1-800-SECURE-1 · securevault.com</div>
+    <div style="font-size:10px;color:#aaa;text-align:right">This is an official bank statement.<br>Keep for your records.</div>
+  </div>
+  \x3C/body>\x3C/html>`;
+
+  const w=window.open('','_blank','width=900,height=700');
+  w.document.write(html);
+  w.document.close();
+  setTimeout(()=>{
+    w.focus();
+    showToast('Statement opened — use Print to save as PDF');
+  },400);
+}
+
+function generate1099(type){
+  const u=getUser();
+  const interest=u.savings*0.045/12*6; // estimated
+  const w=window.open('','_blank','width=800,height=600');
+  const fmtS=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+  w.document.write(`<!DOCTYPE html>\x3Chtml>\x3Chead><title>Form 1099-${type}\x3C/title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  \x3Cstyle>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Manrope',sans-serif;padding:40px;background:#fff;color:#111}
+  @media print{@page{margin:0.5in}}\x3C/style>\x3C/head>\x3Cbody>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;padding-bottom:20px;border-bottom:3px solid #0063B0">
+    <div><div style="font-size:22px;font-weight:800;color:#0063B0">SecureVault Bank NA</div><div style="font-size:12px;color:#888;margin-top:2px">EIN: 12-3456789 · NMLS #123456</div></div>
+    <div style="text-align:right"><div style="font-size:18px;font-weight:800">Form 1099-${type}</div><div style="font-size:12px;color:#888">Tax Year 2025</div></div>
+  </div>
+  <div style="background:#f8faff;border:1px solid #dde8ff;border-radius:12px;padding:20px 24px;margin-bottom:20px">
+    <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;margin-bottom:10px">Recipient Information</div>
+    <div style="font-size:15px;font-weight:700">${u.name}</div>
+    <div style="font-size:12px;color:#555;margin-top:4px">${u.email} · Account ${u.acctDisplay}</div>
+  </div>
+  <table style="width:100%;border-collapse:collapse;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;margin-bottom:24px">
+    <tr style="background:#f8faff"><th style="text-align:left;padding:10px 14px;font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px">Box</th><th style="text-align:left;padding:10px 14px;font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px">Description</th><th style="text-align:right;padding:10px 14px;font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px">Amount</th></tr>
+    ${type==='INT'?`<tr style="border-top:1px solid #f0f0f0"><td style="padding:12px 14px;font-size:13px;font-weight:700">Box 1</td><td style="padding:12px 14px;font-size:13px;color:#555">Interest Income</td><td style="padding:12px 14px;font-size:14px;font-weight:800;text-align:right;color:#0063B0">${fmtS(interest)}</td></tr>
+    <tr style="border-top:1px solid #f0f0f0"><td style="padding:12px 14px;font-size:13px;font-weight:700">Box 2</td><td style="padding:12px 14px;font-size:13px;color:#555">Early Withdrawal Penalty</td><td style="padding:12px 14px;font-size:14px;font-weight:800;text-align:right">$0.00</td></tr>`
+    :`<tr style="border-top:1px solid #f0f0f0"><td style="padding:12px 14px;font-size:13px;font-weight:700">Box 1a</td><td style="padding:12px 14px;font-size:13px;color:#555">Total Proceeds</td><td style="padding:12px 14px;font-size:14px;font-weight:800;text-align:right;color:#0063B0">$3,284.20</td></tr>
+    <tr style="border-top:1px solid #f0f0f0"><td style="padding:12px 14px;font-size:13px;font-weight:700">Box 1b</td><td style="padding:12px 14px;font-size:13px;color:#555">Long-term Gain/Loss</td><td style="padding:12px 14px;font-size:14px;font-weight:800;text-align:right;color:green">+$1,243.20</td></tr>`}
+  </table>
+  <div style="font-size:10px;color:#aaa;line-height:1.8;border-top:1px solid #e5e7eb;padding-top:14px">This form is provided for informational purposes only. Please consult a tax professional. Keep this document for your records. SecureVault Bank NA · 1-800-SECURE-1</div>
+  \x3C/body>\x3C/html>`);
+  w.document.close();
+  setTimeout(()=>{w.focus();showToast('1099-'+type+' opened — Print to save PDF');},400);
+}
+
+function generateYearEnd(){
+  const u=getUser();
+  const fmtS=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+  const yearTxns=u.txns.filter(t=>t.date.startsWith('2025'));
+  const credits=yearTxns.filter(t=>t.type==='credit').reduce((a,t)=>a+t.amount,0);
+  const debits=yearTxns.filter(t=>t.type==='debit').reduce((a,t)=>a+t.amount,0);
+  const w=window.open('','_blank','width=800,height=600');
+  w.document.write(`<!DOCTYPE html>\x3Chtml>\x3Chead><title>Year-End Summary 2025\x3C/title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  \x3Cstyle>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Manrope',sans-serif;padding:40px;background:#fff;color:#111}@media print{@page{margin:0.5in}}\x3C/style>\x3C/head>\x3Cbody>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;padding-bottom:20px;border-bottom:3px solid #0063B0">
+    <div><div style="font-size:22px;font-weight:800;color:#0063B0">SecureVault Bank NA</div><div style="font-size:12px;color:#888;margin-top:2px">Member FDIC · NMLS #123456</div></div>
+    <div style="text-align:right"><div style="font-size:18px;font-weight:800">Year-End Summary</div><div style="font-size:12px;color:#888">January 1 – December 31, 2025</div></div>
+  </div>
+  <div style="font-size:15px;font-weight:700;margin-bottom:4px">${u.name}</div>
+  <div style="font-size:12px;color:#555;margin-bottom:24px">${u.email} · ${u.acctDisplay}</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px">
+    ${[['Ending Balance',fmtS(u.checking+u.savings),'#0063B0'],['Total Income','+'+fmtS(credits),'#00905a'],['Total Spending','-'+fmtS(debits),'#dc2626'],['Savings APY','4.50%','#6d28d9']].map(([l,v,co])=>`<div style="border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;text-align:center"><div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">${l}</div><div style="font-size:18px;font-weight:800;color:${co}">${v}</div></div>`).join('')}
+  </div>
+  <div style="font-size:10px;color:#aaa;line-height:1.8;border-top:1px solid #e5e7eb;padding-top:14px">This document is an unofficial summary provided for your convenience. For official tax documents, see your 1099 forms. SecureVault Bank NA · 1-800-SECURE-1 · securevault.com</div>
+  \x3C/body>\x3C/html>`);
+  w.document.close();
+  setTimeout(()=>{w.focus();showToast('Year-end summary opened — Print to save PDF');},400);
+}
+
+// ===== TRANSACTIONS =====
+let txnFilter='All';
+function renderTxnPage(){
+  const u=getUser();
+  const cats=['All',...new Set(u.txns.map(t=>t.cat))];
+  document.getElementById('filter-pills').innerHTML=cats.map(c=>`<button class="fpill ${c===txnFilter?'active':''}" onclick="setTxnFilter('${c}')">${c}</button>`).join('');
+  filterTxns();
+}
+function setTxnFilter(c){txnFilter=c;renderTxnPage();}
+function filterTxns(){
+  const u=getUser();const q=document.getElementById('txn-search').value.toLowerCase();
+  const f=u.txns.filter(t=>(txnFilter==='All'||t.cat===txnFilter)&&(!q||t.desc.toLowerCase().includes(q)||t.cat.toLowerCase().includes(q)||t.txnId.toLowerCase().includes(q)));
+  document.getElementById('txn-count').textContent=f.length+' Transaction'+(f.length!==1?'s':'');
+  document.getElementById('all-txns').innerHTML=f.length?f.map(t=>txnRow(t,false)).join(''):'<div style="text-align:center;padding:24px;color:var(--t3)">No transactions found</div>';
+}
+
+// ===== COPY =====
+function copyEl(id,label){copyText(document.getElementById(id).textContent,label);}
+function copyText(text,label){if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>showToast(label+' copied!'));}else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast(label+' copied!');}}
+
+// ===== MODAL =====
+function openModal(title,sub,bodyHTML,wide=false){
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-sub').textContent=sub||'';
+  document.getElementById('modal-body').innerHTML=bodyHTML;
+  document.getElementById('modal-box').className=wide?'modal wide':'modal';
+  document.getElementById('modal-overlay').style.display='flex';
+}
+function closeModal(){document.getElementById('modal-overlay').style.display='none';}
+
+function openTxnDetail(txnId){
+  const u=getUser();const t=u.txns.find(x=>x.id===txnId);if(!t)return;
+  const cc=CAT_COLORS[t.cat]||'#888';
+  const html=`<div style="text-align:center;padding:16px 0 22px;border-bottom:1px solid var(--bd);margin-bottom:20px">
+    <div style="font-size:40px;margin-bottom:7px">${CAT_ICONS[t.cat]||'📋'}</div>
+    <div style="font-size:34px;font-weight:800;letter-spacing:-1px;color:${t.type==='credit'?'var(--green)':'var(--text)'}">${t.type==='credit'?'+':'-'}${fmt(t.amount)}</div>
+    <div style="font-size:13px;color:var(--t2);margin-top:7px">${t.desc}</div>
+    <div style="margin-top:9px"><span class="pill pill-green">Completed</span></div>
+  </div>
+  ${[['Transaction ID',t.txnId],['Date',fmtDate(t.date)],['Category',t.cat],['Type',t.type==='credit'?'Credit (Money In)':'Debit (Money Out)'],t.note?['Note',t.note]:null].filter(Boolean).map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd)"><span style="font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--t3)">${l}</span><span style="font-size:12px;font-weight:600;font-family:var(--mono)">${v}</span></div>`).join('')}
+  <div style="margin-top:16px"><button class="btn-submit" style="background:linear-gradient(135deg,var(--blue),var(--blue2))" onclick="openReceiptForTxn('${txnId}')">View Full Receipt</button></div>`;
+  openModal('Transaction Details',t.txnId,html);
+}
+function openReceiptForTxn(txnId){const u=getUser();const t=u.txns.find(x=>x.id===txnId);if(!t)return;closeModal();openReceipt({txnId:t.txnId,conf:'—',type:t.type==='credit'?'Credit':'Debit',amount:t.amount,from:t.type==='debit'?u.name:'External',fromAccount:t.type==='debit'?u.acctDisplay:'—',to:t.type==='credit'?u.name:t.desc,date:fmtDate(t.date),status:'Completed',note:t.note});}
+
+function openReceipt(rec){
+  const rows=[['Transaction ID',rec.txnId],['Confirmation',rec.conf||'—'],['Date & Time',rec.date],['From',rec.from],['From Account',rec.fromAccount],['To',rec.to],rec.billerAccount?['Biller Account',rec.billerAccount]:null,rec.note?['Note',rec.note]:null,['Amount',fmt(rec.amount)],['Processing Fee','$0.00 (Free)']].filter(Boolean);
+  const html=`<div class="receipt"><div class="rec-hd"><div class="rec-logo"><div class="rec-logo-ico"><svg viewBox="0 0 24 24" fill="white"><path d="M12 1L3 5v6c0 5.25 3.75 10.15 9 11.35C17.25 21.15 21 16.25 21 11V5L12 1z"/></svg></div><span class="rec-bank">Secure<span>Vault</span></span></div><div class="rec-type">${rec.type}</div><div class="rec-amount">${fmt(rec.amount)}</div><div class="rec-status">${rec.status}</div></div><div>${rows.map(([l,v])=>`<div class="rec-row"><span class="rec-rl">${l}</span><span class="rec-rv">${v}</span></div>`).join('')}</div><div class="rec-ft"><p>SecureVault Bank NA · Member FDIC · NMLS #123456<br>Call 1-800-SECURE-1 · securevault.com</p></div></div><div class="rec-btns"><button class="rec-print" onclick="printReceipt()">🖨 Print</button><button class="rec-close" onclick="closeModal()">Close</button></div>`;
+  openModal('Transaction Receipt','Your transaction has been processed',html,true);
+}
+function printReceipt(){const rHTML=document.querySelector('.receipt').outerHTML;const w=window.open('','_blank','width=480,height=680');w.document.write(`<!DOCTYPE html>\x3Chtml>\x3Chead><title>Receipt\x3C/title><link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">\x3Cstyle>*{margin:0;padding:0;box-sizing:border-box}body{background:#f5f5f5;padding:20px;font-family:'Manrope',sans-serif;display:flex;justify-content:center}.receipt{background:#fff;border-radius:14px;padding:22px;color:#111;max-width:400px;width:100%}.rec-hd{text-align:center;padding-bottom:14px;border-bottom:1px dashed #ddd;margin-bottom:14px}.rec-logo{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:8px}.rec-logo-ico{width:32px;height:32px;background:#0063B0;border-radius:9px;display:flex;align-items:center;justify-content:center}.rec-bank{font-size:15px;font-weight:800;color:#0063B0}.rec-bank span{opacity:.5;font-weight:400}.rec-type{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#888;font-weight:700;margin-bottom:6px}.rec-amount{font-size:38px;font-weight:800;letter-spacing:-1.5px;color:#111;margin-bottom:9px}.rec-status{display:inline-flex;align-items:center;gap:5px;background:#e8f9f1;color:#00905a;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700}.rec-status::before{content:'\u2713';font-weight:900}.rec-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0}.rec-row:last-child{border:none}.rec-rl{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px}.rec-rv{font-size:12px;font-weight:700;color:#111;font-family:'Space Mono',monospace;text-align:right}.rec-ft{text-align:center;margin-top:16px;padding-top:12px;border-top:1px dashed #ddd}.rec-ft p{font-size:9px;color:#aaa;line-height:1.8}@media print{body{padding:0}}\x3C/style>\x3C/head>\x3Cbody>${rHTML}\x3C/body>\x3C/html>`);w.document.close();setTimeout(()=>w.print(),500);}
+
+// ===== ADMIN =====
+function renderAdmin(){
+  const totalAssets=users.reduce((a,u)=>a+u.checking+u.savings,0);
+  const totalTxns=users.reduce((a,u)=>a+u.txns.length,0);
+  document.getElementById('a-stats').innerHTML=[
+    {label:'Total Users',val:users.length,sub:'Registered accounts',color:'var(--blue3)'},
+    {label:'Total Assets',val:fmt(totalAssets),sub:'Checking + Savings',color:'var(--green)'},
+    {label:'Transactions',val:totalTxns,sub:'All time',color:'var(--amber)'},
+    {label:'Active Accounts',val:users.filter(u=>u.status==='active').length,sub:users.filter(u=>u.status==='frozen').length+' frozen',color:'var(--purple)'},
+  ].map(s=>`<div class="stat-card"><div class="s-lbl">${s.label}</div><div class="s-val" style="color:${s.color}">${s.val}</div><div class="s-sub">${s.sub}</div></div>`).join('');
+  const allTxns=users.flatMap(u=>u.txns.map(t=>({...t,userName:u.name}))).sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('a-recent').innerHTML=allTxns.slice(0,12).map(t=>`<tr><td style="font-weight:600;font-size:12px">${t.userName}</td><td style="color:var(--t2);font-size:12px">${t.desc}</td><td style="font-family:var(--mono);font-size:10px;color:var(--t3)">${fmtDate(t.date)}</td><td style="font-weight:700;font-size:12px;color:${t.type==='credit'?'var(--green)':'var(--text)'}">${t.type==='credit'?'+':'-'}${fmt(t.amount)}</td><td><span class="pill ${t.type==='credit'?'pill-green':'pill-amber'}">${t.type}</span></td></tr>`).join('');
+  document.getElementById('a-user-count').textContent=users.length+' registered accounts';
+  document.getElementById('a-users-table').innerHTML=users.map(u=>`<tr><td><div style="display:flex;align-items:center;gap:9px"><div class="avatar sm">${u.avatar}</div><div><div style="font-weight:700;font-size:12px">${u.name}</div><div style="font-size:10px;color:var(--t3);font-family:var(--mono)">${u.acctDisplay}</div></div></div></td><td style="color:var(--t2);font-size:12px">${u.email}</td><td style="font-weight:700;font-size:12px">${fmt(u.checking)}</td><td style="color:var(--t2);font-size:12px">${fmt(u.savings)}</td><td><span class="pill ${u.status==='active'?'pill-green':'pill-red'}">${u.status}</span></td><td><button class="act-btn success" onclick="adminAddFundsPrompt('${u.id}')">+ Funds</button><button class="act-btn danger" onclick="adminToggleFreeze('${u.id}')">${u.status==='active'?'Freeze':'Unfreeze'}</button></td></tr>`).join('');
+  document.getElementById('a-txn-count').textContent=allTxns.length+' total records';
+  document.getElementById('a-txns-table').innerHTML=allTxns.map(t=>`<tr><td style="font-family:var(--mono);font-size:10px;color:var(--t3)">${t.txnId}</td><td style="font-weight:600;font-size:12px">${t.userName}</td><td style="font-size:12px;color:var(--t2)">${t.desc}</td><td><span style="font-size:9px;background:${CAT_COLORS[t.cat]||'#888'}20;color:${CAT_COLORS[t.cat]||'#888'};padding:2px 8px;border-radius:20px;font-weight:700">${t.cat}</span></td><td style="font-family:var(--mono);font-size:10px;color:var(--t3)">${fmtDate(t.date)}</td><td style="font-weight:700;font-size:12px;color:${t.type==='credit'?'var(--green)':'var(--text)'}">${t.type==='credit'?'+':'-'}${fmt(t.amount)}</td></tr>`).join('');
+}
+function showAdminPage(id,navEl){document.querySelectorAll('.admin-page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.a-nav').forEach(n=>n.classList.remove('active'));document.getElementById(id).classList.add('active');navEl.classList.add('active');renderAdmin();}
+function adminToggleFreeze(userId){const ui=users.findIndex(u=>u.id===userId);if(ui===-1)return;users[ui].status=users[ui].status==='active'?'frozen':'active';renderAdmin();showToast('Account '+users[ui].status);}
+function adminAddFundsPrompt(userId){
+  const u=users.find(x=>x.id===userId);
+  const html=`<div style="margin-bottom:14px;font-size:13px;color:var(--t2)">Adding funds to: <strong>${u.name}</strong></div><div class="frow"><label>Amount ($)</label><div class="pfx-wrap"><span class="pfx">$</span><input type="number" id="add-funds-amt" placeholder="0.00" min="1" step="0.01" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--bd2);border-radius:11px;padding:12px 14px 12px 34px;color:var(--text);font-size:14px;outline:none" autofocus></div></div><button class="btn-submit" style="background:linear-gradient(135deg,#00a362,var(--green))" onclick="doAdminAddFunds('${userId}')">Add Funds</button>`;
+  openModal('Add Funds','Credit checking account',html);
+}
+function doAdminAddFunds(userId){const amt=parseFloat(document.getElementById('add-funds-amt').value);if(!amt||amt<=0)return;const ui=users.findIndex(u=>u.id===userId);if(ui===-1)return;users[ui].checking=Math.round((users[ui].checking+amt)*100)/100;users[ui].txns.unshift({id:'t'+Date.now(),txnId:genId(),type:'credit',amount:amt,desc:'Admin Credit',date:today(),cat:'Other'});closeModal();renderAdmin();showToast('Funds added!');}
+function doCreateUser(){
+  const name=document.getElementById('c-name').value.trim(),email=document.getElementById('c-email').value.trim(),pass=document.getElementById('c-pass').value;
+  const checking=parseFloat(document.getElementById('c-checking').value)||0,savings=parseFloat(document.getElementById('c-savings').value)||0;
+  const err=document.getElementById('create-err');err.style.display='none';
+  if(!name||!email||!pass){err.textContent='⚠ Name, email, and password are required.';err.style.display='block';return;}
+  if(users.find(u=>u.email.toLowerCase()===email.toLowerCase())){err.textContent='⚠ Email already exists.';err.style.display='block';return;}
+  const r4=()=>Math.floor(1000+Math.random()*9000);
+  const acctNum=`${r4()} ${r4()} ${r4()} ${r4()}`;const last4=acctNum.split(' ')[0];
+  const av=name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+  users.push({id:'u'+Date.now(),name,email,password:pass,acctNum,acctDisplay:'**** '+last4,routing:'021 000 021',checking,savings,avatar:av,status:'active',joined:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),crypto:{BTC:0,ETH:0,SOL:0,USDC:0},txns:[]});
+  ['c-name','c-email','c-pass','c-checking','c-savings'].forEach(id=>{document.getElementById(id).value='';});
+  showToast('Account created for '+name+'!');showAdminPage('a-users',document.querySelector('.a-nav:nth-child(4)'));
+}
+
+// ===== LINKED ACCOUNTS =====
+let linkedAccounts = [];
+let connectedApps   = [];
+
+const APP_OPTIONS = [
+  {name:'Zelle',icon:'💜',desc:'Send & receive money instantly',perms:'Read balance · Send transfers'},
+  {name:'PayPal',icon:'🔵',desc:'Pay, send & receive via PayPal',perms:'Read balance · Initiate payments'},
+  {name:'Cash App',icon:'💚',desc:'Send money via $Cashtag',perms:'Read balance · Send transfers'},
+  {name:'Plaid',icon:'🔗',desc:'Data aggregation & verification',perms:'Read balance · Read transactions'},
+  {name:'QuickBooks',icon:'🟢',desc:'Accounting & expense tracking',perms:'Read balance · Read transactions'},
+  {name:'Mint',icon:'🌿',desc:'Personal finance & budgeting',perms:'Read balance · Read transactions'},
+];
+
+function renderLinkedAccounts(){
+  const extEl=document.getElementById('ext-accounts-list');
+  const extEmpty=document.getElementById('ext-accounts-empty');
+  if(linkedAccounts.length>0){
+    extEmpty.style.display='none';extEl.style.display='block';
+    extEl.innerHTML=linkedAccounts.map((a,i)=>`
+      <div class="linked-item">
+        <div class="linked-item-icon">${a.icon||'🏦'}</div>
+        <div class="linked-item-info"><div class="linked-item-name">${a.name}</div><div class="linked-item-sub">${a.type} · ****${a.last4} · ${a.bank}</div></div>
+        <span class="linked-item-badge">✓ Verified</span>
+        <button class="linked-item-remove" onclick="removeLinkedAccount(${i})">Remove</button>
+      </div>`).join('');
+  } else {extEmpty.style.display='flex';extEl.style.display='none';}
+
+  const appsEl=document.getElementById('apps-list');
+  const appsEmpty=document.getElementById('apps-empty');
+  if(connectedApps.length>0){
+    appsEmpty.style.display='none';appsEl.style.display='block';
+    appsEl.innerHTML=connectedApps.map((a,i)=>`
+      <div class="app-item">
+        <div class="app-item-icon">${a.icon}</div>
+        <div class="app-item-info"><div class="app-item-name">${a.name}</div><div class="app-item-perm">${a.perms}</div></div>
+        <div class="app-item-actions">
+          <button class="app-revoke" onclick="revokeApp(${i})">Revoke Access</button>
+        </div>
+      </div>`).join('');
+  } else {appsEmpty.style.display='flex';appsEl.style.display='none';}
+}
+
+function removeLinkedAccount(i){linkedAccounts.splice(i,1);renderLinkedAccounts();showToast('Account removed');}
+function revokeApp(i){connectedApps.splice(i,1);renderLinkedAccounts();showToast('App access revoked');}
+
+function openAddAccountModal(){
+  const html=`
+    <div style="margin-bottom:4px">
+      <div class="frow"><label style="display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:6px">Bank Name</label><input type="text" id="la-bank" placeholder="e.g. Chase, Bank of America" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--bd2);border-radius:11px;padding:12px 14px;color:var(--text);font-size:14px;outline:none;margin-bottom:14px"></div>
+      <div class="frow"><label style="display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:6px">Account Type</label>
+        <select id="la-type" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--bd2);border-radius:11px;padding:12px 14px;color:var(--text);font-size:14px;outline:none;-webkit-appearance:none;margin-bottom:14px">
+          <option value="Checking">Checking</option><option value="Savings">Savings</option><option value="Business">Business Checking</option>
+        </select>
+      </div>
+      <div class="frow"><label style="display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:6px">Account Number</label><input type="text" id="la-acct" placeholder="Full account number" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--bd2);border-radius:11px;padding:12px 14px;color:var(--text);font-size:14px;outline:none;margin-bottom:14px"></div>
+      <div class="frow"><label style="display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:6px">Routing Number</label><input type="text" id="la-routing" placeholder="9-digit routing number" maxlength="9" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--bd2);border-radius:11px;padding:12px 14px;color:var(--text);font-size:14px;outline:none;margin-bottom:18px"></div>
+    </div>
+    <button class="btn-submit" style="background:linear-gradient(135deg,var(--blue),var(--blue2))" onclick="doAddAccount()">Link Account →</button>`;
+  openModal('Link External Account','Bank-level encryption · Instant verification',html);
+}
+
+function doAddAccount(){
+  const bank=document.getElementById('la-bank').value.trim();
+  const type=document.getElementById('la-type').value;
+  const acct=document.getElementById('la-acct').value.trim();
+  const routing=document.getElementById('la-routing').value.trim();
+  if(!bank||!acct||!routing){showToast('Please fill in all fields');return;}
+  const last4=acct.slice(-4);
+  linkedAccounts.push({bank,name:bank+' '+type,type,last4,routing,icon:'🏦'});
+  closeModal();renderLinkedAccounts();
+  showToast(bank+' account linked successfully!');
+}
+
+function openConnectAppModal(){
+  const html=`
+    <div style="font-size:13px;color:var(--t2);margin-bottom:14px">Select an app to connect to your SecureVault account:</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      ${APP_OPTIONS.map((a,i)=>`
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 15px;background:rgba(255,255,255,0.04);border:1px solid var(--bd2);border-radius:12px;cursor:pointer;transition:background .15s" onclick="doConnectApp(${i})" onmouseover="this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.background='rgba(255,255,255,0.04)'">
+          <div style="font-size:24px;flex-shrink:0">${a.icon}</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:700">${a.name}</div><div style="font-size:11px;color:var(--t3)">${a.perms}</div></div>
+          <div style="font-size:11px;color:var(--blue3);font-weight:600">Connect →</div>
+        </div>`).join('')}
+    </div>`;
+  openModal('Connect an App','Review permissions before granting access',html,true);
+}
+
+function doConnectApp(i){
+  const app=APP_OPTIONS[i];
+  if(connectedApps.find(a=>a.name===app.name)){showToast(app.name+' already connected');closeModal();return;}
+  connectedApps.push({...app});
+  closeModal();renderLinkedAccounts();
+  showToast(app.name+' connected successfully!');
+}
+
+</script>
+</body>
+</html>
